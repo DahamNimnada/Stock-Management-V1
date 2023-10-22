@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context=".fragment.ManageItemsFragment">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/grey_white">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/stockItemsList"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_centerInParent="true"
+            android:layout_above="@id/footerButtonView"/>
+
+        <LinearLayout
+            android:id="@+id/footerButtonView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:baselineAligned="false">
+
+            <LinearLayout
+                android:id="@+id/backToHomeButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:background="@color/cherry_dark_red_without_opacity"
+                android:onClick="addNewItemOnBackButtonClick"
+                android:layout_gravity="start"
+                android:layout_weight="49.9">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/padding_small"
+                    android:text="@string/back"
+                    android:textAlignment="center"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/add_new_item_activity_form_label_text_size"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start"
+                android:layout_weight="0.2"
+                tools:ignore="UselessLeaf" />
+
+            <LinearLayout
+                android:id="@+id/itemManagerAddItemButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:background="@color/cherry_dark_red_without_opacity"
+                android:layout_gravity="end"
+                android:layout_weight="49.9">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/padding_small"
+                    android:text="@string/add_new_item_text"
+                    android:textAllCaps="true"
+                    android:textAlignment="center"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/add_new_item_activity_form_label_text_size"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </RelativeLayout>
+
+</layout>

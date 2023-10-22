@@ -1,0 +1,579 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context=".fragment.UpdateStockItemFormFragment">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/white">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_alignParentTop="true"
+            android:layout_above="@+id/footerButtonView">
+
+        <LinearLayout
+            android:id="@+id/stockRecordForm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/padding_small"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/update_stock_item_form_outer_padding">
+
+                <TextView
+                    android:id="@+id/itemNumberLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:layout_gravity="start"
+                    android:padding="@dimen/update_stock_item_form_inner_padding"
+                    android:text="@string/update_stock_form_item_number"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/add_new_item_activity_form_label_text_size" />
+
+                <EditText
+                    android:id="@+id/itemNoEditText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/update_stock_item_form_margin_start"
+                    android:layout_weight="3"
+                    android:autofillHints=""
+                    android:background="@drawable/edit_text_border"
+                    android:inputType="number"
+                    android:padding="@dimen/update_stock_item_form_inner_padding"
+                    android:textSize="@dimen/add_new_item_activity_form_label_text_size"
+                    tools:ignore="LabelFor" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/update_stock_item_form_outer_padding">
+
+                <TextView
+                    android:id="@+id/itemDateLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:padding="@dimen/update_stock_item_form_inner_padding"
+                    android:text="@string/update_stock_content_header_date_text"
+                    android:layout_gravity="start"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/add_new_item_activity_form_label_text_size" />
+
+                <EditText
+                    android:id="@+id/itemDateEditText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/update_stock_item_form_margin_start"
+                    android:layout_weight="3"
+                    android:autofillHints=""
+                    android:background="@drawable/edit_text_border"
+                    android:inputType="date"
+                    android:padding="@dimen/update_stock_item_form_inner_padding"
+                    android:textSize="@dimen/add_new_item_activity_form_label_text_size"
+                    tools:ignore="LabelFor" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/update_stock_item_form_outer_padding">
+
+                <TextView
+                    android:id="@+id/itemSellerLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:padding="@dimen/update_stock_item_form_inner_padding"
+                    android:text="@string/update_stock_content_header_seller_text"
+                    android:layout_gravity="start"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/add_new_item_activity_form_label_text_size" />
+
+                <EditText
+                    android:id="@+id/itemSellerNameEditText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/update_stock_item_form_margin_start"
+                    android:layout_weight="3"
+                    android:autofillHints=""
+                    android:background="@drawable/edit_text_border"
+                    android:inputType="textCapCharacters"
+                    android:padding="@dimen/update_stock_item_form_inner_padding"
+                    android:textSize="@dimen/add_new_item_activity_form_label_text_size"
+                    tools:ignore="LabelFor" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/update_stock_item_form_outer_padding">
+
+                <TextView
+                    android:id="@+id/itemTypeLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:padding="@dimen/update_stock_item_form_inner_padding"
+                    android:text="@string/update_stock_content_header_item_type_text"
+                    android:layout_gravity="start|center_vertical"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/add_new_item_activity_form_label_text_size" />
+
+                <!--<Spinner
+                    android:id="@+id/itemTypeSpinner"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginStart="@dimen/update_stock_item_form_margin_start"
+                    android:layout_weight="3"
+                    android:gravity="center_vertical"
+                    android:padding="@dimen/update_stock_item_form_inner_padding"
+                    android:textSize="@dimen/add_new_item_activity_form_label_text_size" />-->
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/update_stock_item_form_margin_start"
+                    android:layout_weight="3"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+
+                    <AutoCompleteTextView
+                        android:id="@+id/itemTypeSpinner"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none"
+                        android:imeOptions="actionNext"
+                        tools:ignore="LabelFor" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/itemVariantSelectorContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/update_stock_item_form_outer_padding">
+
+                <TextView
+                    android:id="@+id/itemVariantLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:padding="@dimen/update_stock_item_form_inner_padding"
+                    android:text="@string/update_stock_content_header_item_variant_text"
+                    android:layout_gravity="start|center_vertical"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/add_new_item_activity_form_label_text_size" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/update_stock_item_form_margin_start"
+                    android:layout_weight="3"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+
+                    <AutoCompleteTextView
+                        android:id="@+id/itemVariantSpinner"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none"
+                        android:imeOptions="actionNext"
+                        tools:ignore="LabelFor" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/update_stock_item_form_outer_padding">
+
+                <TextView
+                    android:id="@+id/itemWeightLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:padding="@dimen/update_stock_item_form_inner_padding"
+                    android:text="@string/update_stock_content_header_item_weight_text"
+                    android:layout_gravity="start"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/add_new_item_activity_form_label_text_size" />
+
+                <EditText
+                    android:id="@+id/itemWeightEditText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/update_stock_item_form_margin_start"
+                    android:layout_weight="3"
+                    android:autofillHints=""
+                    android:background="@drawable/edit_text_border"
+                    android:inputType="numberDecimal"
+                    android:padding="@dimen/update_stock_item_form_inner_padding"
+                    android:textSize="@dimen/add_new_item_activity_form_label_text_size"
+                    tools:ignore="LabelFor" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/update_stock_item_form_outer_padding">
+
+                <TextView
+                    android:id="@+id/itemStoneLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:padding="@dimen/update_stock_item_form_inner_padding"
+                    android:text="@string/update_stock_content_header_item_stone_name_text"
+                    android:layout_gravity="start"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/add_new_item_activity_form_label_text_size" />
+
+                <EditText
+                    android:id="@+id/itemStoneNameEditText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/update_stock_item_form_margin_start"
+                    android:layout_weight="3"
+                    android:autofillHints=""
+                    android:background="@drawable/edit_text_border"
+                    android:inputType="textCapCharacters"
+                    android:padding="@dimen/update_stock_item_form_inner_padding"
+                    android:textSize="@dimen/add_new_item_activity_form_label_text_size"
+                    tools:ignore="LabelFor" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/update_stock_item_form_outer_padding">
+
+                <TextView
+                    android:id="@+id/itemImageUrlLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:padding="@dimen/update_stock_item_form_inner_padding"
+                    android:text="@string/update_stock_content_header_item_image_text"
+                    android:layout_gravity="start"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/add_new_item_activity_form_label_text_size" />
+
+                <EditText
+                    android:id="@+id/itemImageUrlEditText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/update_stock_item_form_margin_start"
+                    android:layout_weight="3"
+                    android:autofillHints=""
+                    android:background="@drawable/edit_text_border"
+                    android:inputType="text"
+                    android:padding="@dimen/update_stock_item_form_inner_padding"
+                    android:textSize="@dimen/add_new_item_activity_form_label_text_size"
+                    tools:ignore="LabelFor,TextFields" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/update_stock_item_form_outer_padding">
+
+                <TextView
+                    android:id="@+id/itemStockTypeLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:padding="@dimen/update_stock_item_form_inner_padding"
+                    android:text="@string/update_stock_content_header_stock_text"
+                    android:layout_gravity="start|center_vertical"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/add_new_item_activity_form_label_text_size" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/update_stock_item_form_margin_start"
+                    android:layout_weight="3"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+
+                    <AutoCompleteTextView
+                        android:id="@+id/itemStockTypeSpinner"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none"
+                        android:imeOptions="actionNext"
+                        tools:ignore="LabelFor" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/update_stock_item_form_outer_padding">
+
+                <TextView
+                    android:id="@+id/itemCostLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:padding="@dimen/update_stock_item_form_inner_padding"
+                    android:text="@string/update_stock_content_header_cost_text"
+                    android:layout_gravity="start"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/add_new_item_activity_form_label_text_size" />
+
+                <EditText
+                    android:id="@+id/itemCostEditText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/update_stock_item_form_margin_start"
+                    android:layout_weight="3"
+                    android:autofillHints=""
+                    android:background="@drawable/edit_text_border"
+                    android:inputType="numberDecimal"
+                    android:padding="@dimen/update_stock_item_form_inner_padding"
+                    android:textSize="@dimen/add_new_item_activity_form_label_text_size"
+                    tools:ignore="LabelFor" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/update_stock_item_form_outer_padding">
+
+                <TextView
+                    android:id="@+id/itemSellingPriceLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:padding="@dimen/update_stock_item_form_inner_padding"
+                    android:text="@string/update_stock_content_header_selling_price_text"
+                    android:layout_gravity="start"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/add_new_item_activity_form_label_text_size" />
+
+                <EditText
+                    android:id="@+id/itemSellingPriceEditText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/update_stock_item_form_margin_start"
+                    android:layout_weight="3"
+                    android:autofillHints=""
+                    android:background="@drawable/edit_text_border"
+                    android:inputType="numberDecimal"
+                    android:padding="@dimen/update_stock_item_form_inner_padding"
+                    android:textSize="@dimen/add_new_item_activity_form_label_text_size"
+                    tools:ignore="LabelFor" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/update_stock_item_form_outer_padding">
+
+                <TextView
+                    android:id="@+id/itemSoldDateLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:padding="@dimen/update_stock_item_form_inner_padding"
+                    android:text="@string/update_stock_content_header_sold_date_text"
+                    android:layout_gravity="start"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/add_new_item_activity_form_label_text_size" />
+
+                <EditText
+                    android:id="@+id/itemSoldDateEditText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/update_stock_item_form_margin_start"
+                    android:layout_weight="3"
+                    android:autofillHints=""
+                    android:background="@drawable/edit_text_border"
+                    android:inputType="date"
+                    android:padding="@dimen/update_stock_item_form_inner_padding"
+                    android:textSize="@dimen/add_new_item_activity_form_label_text_size"
+                    tools:ignore="LabelFor" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/update_stock_item_form_outer_padding">
+
+                <TextView
+                    android:id="@+id/itemInvoiceNoLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:padding="@dimen/update_stock_item_form_inner_padding"
+                    android:text="@string/update_stock_content_header_invoice_no_text"
+                    android:layout_gravity="start"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/add_new_item_activity_form_label_text_size" />
+
+                <EditText
+                    android:id="@+id/itemInvoiceNoEditText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/update_stock_item_form_margin_start"
+                    android:layout_weight="3"
+                    android:autofillHints=""
+                    android:background="@drawable/edit_text_border"
+                    android:inputType="textCapCharacters"
+                    android:padding="@dimen/update_stock_item_form_inner_padding"
+                    android:textSize="@dimen/add_new_item_activity_form_label_text_size"
+                    tools:ignore="LabelFor" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/update_stock_item_form_outer_padding">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/warningText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerInParent="true"
+                        android:layout_marginEnd="@dimen/margin_small"
+                        android:layout_toStartOf="@id/switchCompact"
+                        android:padding="@dimen/padding_small"
+                        android:text="@string/mark_this_record_as_gifted_text"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/add_new_item_activity_form_label_text_size" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/switchCompact"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerInParent="true"
+                        android:padding="@dimen/padding_small"
+                        android:scaleX="1.2"
+                        android:scaleY="1.4" />
+
+                </RelativeLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        </ScrollView>
+
+        <LinearLayout
+            android:id="@+id/footerButtonView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:baselineAligned="false">
+
+            <LinearLayout
+                android:id="@+id/backButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start"
+                android:layout_weight="49.9"
+                android:background="@color/cherry_dark_red_without_opacity">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/padding_small"
+                    android:text="@string/back"
+                    android:textAlignment="center"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/add_new_item_activity_form_label_text_size"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start"
+                android:layout_weight="0.2"
+                tools:ignore="UselessLeaf" />
+
+            <LinearLayout
+                android:id="@+id/finishProcessButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:layout_weight="49.9"
+                android:background="@color/cherry_dark_red_without_opacity">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/padding_small"
+                    android:text="@string/add_product_item_fragment_finish_process_text"
+                    android:textAllCaps="true"
+                    android:textAlignment="center"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/add_new_item_activity_form_label_text_size"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </RelativeLayout>
+
+</layout>

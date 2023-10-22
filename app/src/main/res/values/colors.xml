@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="colorPrimary">#3F51B5</color>
+    <color name="default_branding_color">#f0b210</color>
+    <color name="colorPrimaryDark">#303F9F</color>
+    <color name="colorAccent">#FF4081</color>
+    <color name="cirular_textview_background">#68C779</color>
+    <color name="warningRed">#D30716</color>
+    <color name="alertYellow">#DEA638</color>
+    <color name="green">#68C779</color>
+    <color name="pop_dialog_grey_btn">#d7d7d7</color>
+    <color name="pop_dialog_grey_btn_pressed">#a7a7a7</color>
+    <color name="white_transparent_50_perc">#64ffffff</color>
+    <color name="light_grey">#cfcfcf</color>
+    <color name="dark_grey">#ffbababa</color>
+    <color name="background_grey">#e7e7e7</color>
+    <color name="appbar_grey">#C7C5C5</color>
+    <color name="darker_grey">#6a6a6a</color>
+
+    <color name="background">#d7d7d9</color>
+    <color name="grey_white">#F5F5F5</color>
+
+    <color name="emaraldGreen">#2ecc71</color>
+    <color name="nephritisGreen">#27ae60</color>
+
+    <color name="belizeHoleBlue">#2980b9</color>
+
+
+    <!--TODO: make warning red and this both similar-->
+    <color name="cherry_red_10_percent_opacity">#47c5161d</color>
+    <color name="cherry_red_60_percent_opacity">#a6c5161d</color>
+    <color name="cherry_red_80_percent_opacity">#efc5161d</color>
+    <color name="cherry_red_without_opacity">#c5161d</color>
+    <color name="cherry_dark_red_without_opacity">#9b040a</color>
+
+    <color name="text_field_bg_with_theme_bg">#29000000</color>
+    <color name="text_field_hint_with_theme_bg">#5d000000</color>
+    <color name="primary_button_with_theme_bg">#78000000</color>
+    <color name="theme_dark_99_perc_shade_bg">#99000000</color>
+    <color name="theme_dark_90_perc_shade_bg">#90000000</color>
+    <color name="theme_dark_80_perc_shade_bg">#80000000</color>
+    <color name="theme_dark_70_perc_shade_bg">#70000000</color>
+    <color name="theme_dark_60_perc_shade_bg">#60000000</color>
+    <color name="theme_dark_50_perc_shade_bg">#50000000</color>
+    <color name="theme_dark_40_perc_shade_bg">#40000000</color>
+    <color name="theme_dark_30_perc_shade_bg">#30000000</color>
+    <color name="theme_dark_20_perc_shade_bg">#20000000</color>
+    <color name="theme_dark_10_perc_shade_bg">#10000000</color>
+    <color name="theme_dark_4_perc_shade_bg">#04000000</color>
+    <color name="theme_dark_0_perc_shade_bg">#00000000</color>
+
+
+    <color name="dashboard_btn_transparent">#4b000000</color>
+
+    <color name="full_transparent">#00000000</color>
+    <color name="transparent">#80000000</color>
+    <color name="background_transparent">#c8000000</color>
+    <color name="highlighted_text_color">#FF3F02</color>
+
+</resources>

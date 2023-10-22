@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:baselineAligned="false">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/editStockButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="@dimen/stock_list_item_crd_corner_radius"
+            android:layout_weight="1"
+            app:cardUseCompatPadding="true"
+            app:cardPreventCornerOverlap="true"
+            app:strokeWidth="2dp"
+            app:strokeColor="@color/background"
+            android:elevation="@dimen/stock_list_item_crd_corner_radius"
+            app:cardBackgroundColor="@color/cherry_red_80_percent_opacity">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            tools:ignore="UseCompoundDrawables">
+
+            <ImageView
+                android:layout_width="@dimen/main_activity_item_card_image_size"
+                android:layout_height="@dimen/main_activity_item_card_image_size"
+                android:src="@drawable/ic_baseline_storage_24"
+                app:tint="@color/black"
+                android:layout_gravity="center"
+                tools:ignore="ContentDescription" />
+
+            <TextView
+                android:id="@+id/viewStockText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/main_activity_button_text_padding"
+                android:text="@string/edit_stock_item_text"
+                android:textAlignment="center"
+                android:textColor="@color/black"
+                android:textSize="@dimen/main_activity_button_text_size"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/editProductButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="@dimen/stock_list_item_crd_corner_radius"
+            android:layout_weight="1"
+            app:cardUseCompatPadding="true"
+            app:cardPreventCornerOverlap="true"
+            app:strokeWidth="2dp"
+            app:strokeColor="@color/background"
+            android:elevation="@dimen/stock_list_item_crd_corner_radius"
+            app:cardBackgroundColor="@color/cherry_red_80_percent_opacity">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            tools:ignore="UseCompoundDrawables">
+
+            <ImageView
+                android:layout_width="@dimen/main_activity_item_card_image_size"
+                android:layout_height="@dimen/main_activity_item_card_image_size"
+                android:src="@drawable/baseline_edit_attributes_24"
+                app:tint="@color/black"
+                android:layout_gravity="center"
+                tools:ignore="ContentDescription" />
+
+            <TextView
+                android:id="@+id/editProducts"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/main_activity_button_text_padding"
+                android:text="@string/edit_product_item_text"
+                android:textAlignment="center"
+                android:textColor="@color/black"
+                android:textSize="@dimen/main_activity_button_text_size"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+
+</layout>

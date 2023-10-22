@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <LinearLayout
+        android:id="@+id/stockRecordContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:baselineAligned="false">
+
+        <LinearLayout
+            android:id="@+id/itemNumberTextContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_weight="1">
+
+            <TextView
+                android:id="@+id/itemNumberText"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:textAlignment="center"
+                android:text="@string/update_Stock_content_list_item_1"
+                android:textSize="@dimen/update_stock_record__header_item_size"
+                android:textColor="@color/black"
+                android:padding="@dimen/update_stock_content_header_item_padding" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/dateTextContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_weight="1">
+
+            <TextView
+                android:id="@+id/dateText"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:textAlignment="center"
+                android:textSize="@dimen/update_stock_record__header_item_size"
+                android:text="@string/update_Stock_content_list_item_2"
+                android:textColor="@color/black"
+                android:padding="@dimen/update_stock_content_header_item_padding" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/sellerNameContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_weight="1">
+
+            <TextView
+                android:id="@+id/sellerNameText"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:textAlignment="center"
+                android:text="@string/update_Stock_content_list_item_3"
+                android:textSize="@dimen/update_stock_record__header_item_size"
+                android:textColor="@color/black"
+                android:padding="@dimen/update_stock_content_header_item_padding" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/typeTextContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:textSize="@dimen/update_stock_record__header_item_size"
+            android:layout_weight="1">
+
+            <TextView
+                android:id="@+id/typeText"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:textAlignment="center"
+                android:text="@string/update_Stock_content_list_item_4"
+                android:textColor="@color/black"
+                android:padding="@dimen/update_stock_content_header_item_padding" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/variantTextContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/update_stock_record__header_item_size"
+            android:layout_gravity="center_vertical"
+            android:layout_weight="1">
+
+            <TextView
+                android:id="@+id/variantText"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:textAlignment="center"
+                android:text="@string/variant_text"
+                android:textSize="@dimen/update_stock_record__header_item_size"
+                android:textColor="@color/black"
+                android:padding="@dimen/update_stock_content_header_item_padding" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/itemWeightTextContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_weight="1">
+
+            <TextView
+                android:id="@+id/itemWeightText"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:textAlignment="center"
+                android:textSize="@dimen/update_stock_record__header_item_size"
+                android:text="@string/update_Stock_content_list_item_weight_text"
+                android:textColor="@color/black"
+                android:padding="@dimen/update_stock_content_header_item_padding" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/stoneNameTextContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_weight="1">
+
+            <TextView
+                android:id="@+id/stoneNameText"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:textSize="@dimen/update_stock_record__header_item_size"
+                android:textAlignment="center"
+                android:text="@string/update_Stock_content_list_item_6"
+                android:textColor="@color/black"
+                android:padding="@dimen/update_stock_content_header_item_padding" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/imageContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_weight="1">
+
+            <TextView
+                android:id="@+id/imageLink"
+                android:layout_width="match_parent"
+                android:textSize="@dimen/update_stock_record__header_item_size"
+                android:layout_height="match_parent"
+                android:textAlignment="center"
+                android:text="@string/update_stock_content_header_item_image_text"
+                android:textColor="@color/black"
+                android:padding="@dimen/update_stock_content_header_item_padding" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/itemStockTextContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_weight="1">
+
+            <TextView
+                android:id="@+id/itemStockText"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:textSize="@dimen/update_stock_record__header_item_size"
+                android:textAlignment="center"
+                android:text="@string/update_Stock_content_list_item_8"
+                android:textColor="@color/black"
+                android:padding="@dimen/update_stock_content_header_item_padding" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/costTextContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_weight="1">
+
+            <TextView
+                android:id="@+id/costText"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:textAlignment="center"
+                android:textSize="@dimen/update_stock_record__header_item_size"
+                android:text="@string/update_Stock_content_list_item_cost_text"
+                android:textColor="@color/black"
+                android:padding="@dimen/update_stock_content_header_item_padding" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/sellingPriceTextContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_weight="1">
+
+            <TextView
+                android:id="@+id/sellingPriceText"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:textAlignment="center"
+                android:textSize="@dimen/update_stock_record__header_item_size"
+                android:text="@string/update_Stock_content_list_item_cost_text"
+                android:textColor="@color/black"
+                android:padding="@dimen/update_stock_content_header_item_padding" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/soldDateTextContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_weight="1">
+
+            <TextView
+                android:id="@+id/soldDateText"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:textAlignment="center"
+                android:textSize="@dimen/update_stock_record__header_item_size"
+                android:text="@string/update_Stock_content_list_item_11"
+                android:textColor="@color/black"
+                android:padding="@dimen/update_stock_content_header_item_padding" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/invoiceNumberTextContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_weight="1">
+
+            <TextView
+                android:id="@+id/invoiceNumberText"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:textAlignment="center"
+                android:text="@string/update_Stock_content_list_item_12"
+                android:textSize="@dimen/update_stock_record__header_item_size"
+                android:textColor="@color/black"
+                android:padding="@dimen/update_stock_content_header_item_padding" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</layout>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="@dimen/update_stock_item_form_inner_padding"
+    android:textSize="@dimen/add_new_item_activity_form_label_text_size"
+    android:ellipsize="end"
+    android:textAppearance="?attr/textAppearanceSubtitle1"
+    />

@@ -1,0 +1,103 @@
+package com.example.stock_management_v1.adapter;
+
+import android.content.Context;
+import android.view.LayoutInflater;
+import android.view.ViewGroup;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.DiffUtil;
+import androidx.recyclerview.widget.ListAdapter;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.stock_management_v1.R;
+import com.example.stock_management_v1.data.StockItem;
+import com.example.stock_management_v1.databinding.StockListItemBinding;
+import com.google.android.material.card.MaterialCardView;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+public class StockItemsAdapter extends ListAdapter<StockItem, StockItemsAdapter.StockItemHolder> {
+
+    private final StockItemsAdapterListener adapterListener;
+    private final Context context;
+
+    public StockItemsAdapter(StockItemsAdapterListener adapterListener, Context context) {
+        super(DIFF_CALLBACK);
+        this.adapterListener = adapterListener;
+        this.context = context;
+    }
+
+    private static final DiffUtil.ItemCallback<StockItem> DIFF_CALLBACK = new DiffUtil.ItemCallback<StockItem>() {
+        @Override
+        public boolean areItemsTheSame(@NonNull StockItem oldItem, @NonNull StockItem newItem) {
+            return oldItem.getId() == newItem.getId();
+        }
+
+        @Override
+        public boolean areContentsTheSame(@NonNull StockItem oldItem, @NonNull StockItem newItem) {
+            return oldItem.getName().equals(newItem.getName()) &&
+                    oldItem.isVariantsAvailable() == newItem.isVariantsAvailable() &&
+                    checkVariantsDifference(oldItem.getVariants(), newItem.getVariants());
+        }
+
+        private boolean checkVariantsDifference (List<String> oldList, List<String> newList){
+            oldList = new ArrayList<>(oldList);
+            newList = new ArrayList<>(newList);
+
+            Collections.sort(oldList);
+            Collections.sort(newList);
+            return oldList.equals(newList);
+        }
+    };
+
+    public StockItem getStockItem (int position){
+        return getItem(position);
+    }
+
+
+    @NonNull
+    @Override
+    public StockItemHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        LayoutInflater layoutInflater = LayoutInflater.from(parent.getContext());
+        return new StockItemHolder(StockListItemBinding.inflate(layoutInflater, parent, false));
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull StockItemHolder holder, int position) {
+        StockItem currentItem = getItem(position);
+        holder.stockItemId.setText(String.valueOf(currentItem.getId()));
+        holder.stockItemName.setText(currentItem.getName());
+        if (currentItem.isVariantsAvailable()) {
+            String text = context.getResources().getString(R.string.notify_variants_count_text);
+            holder.variantsNotifyText
+                    .setText(String.format(text, currentItem.getVariants().size()));
+            holder.variantsNotifyText.setTextColor(context.getColor(R.color.emaraldGreen));
+        } else {
+            holder.variantsNotifyText.setText(R.string.this_item_don_t_have_any_variants_text);
+            holder.variantsNotifyText.setTextColor(context.getColor(R.color.cherry_red_without_opacity));
+        }
+
+        holder.cardView.setOnClickListener(v ->
+                adapterListener.getStockItem(currentItem));
+    }
+
+    public static class StockItemHolder extends RecyclerView.ViewHolder {
+
+        private final TextView stockItemName, stockItemId, variantsNotifyText;
+        private final MaterialCardView cardView;
+        public StockItemHolder(@NonNull StockListItemBinding viewBinding) {
+            super(viewBinding.getRoot());
+            this.stockItemName = viewBinding.stockItemName;
+            this.stockItemId = viewBinding.stockItemId;
+            this.variantsNotifyText = viewBinding.variantsNotifyText;
+            this.cardView = viewBinding.stockItemContainer;
+        }
+    }
+
+    public interface StockItemsAdapterListener {
+        void getStockItem(StockItem stockItem);
+    }
+}

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="activity_main_home_button_margin">20dp</dimen>
+    <dimen name="text_size">30sp</dimen>
+    <dimen name="main_activity_button_text_size">30sp</dimen>
+    <dimen name="main_activity_button_text_padding">10dp</dimen>
+    <dimen name="main_activity_item_card_height">200dp</dimen>
+    <dimen name="main_activity_item_card_margin">20dp</dimen>
+    <dimen name="main_activity_item_card_image_size">100dp</dimen>
+    <dimen name="add_new_item_activity_header_text_size">25sp</dimen>
+    <dimen name="padding_normal">20dp</dimen>
+    <dimen name="add_new_item_activity_form_label_text_size">20sp</dimen>
+    <dimen name="padding_small">10dp</dimen>
+    <dimen name="margin_small">10dp</dimen>
+    <dimen name="item_manager_add_item_button_icon_size">40dp</dimen>
+    <dimen name="update_stock_content_header_item_padding">5dp</dimen>
+    <dimen name="update_stock_item_form_outer_padding">10dp</dimen>
+    <dimen name="update_stock_item_form_margin_start">10dp</dimen>
+    <dimen name="update_stock_item_form_inner_padding">10dp</dimen>
+    <dimen name="stock_list_item_crd_corner_radius">20dp</dimen>
+    <dimen name="card_title_text_size">15sp</dimen>
+    <dimen name="card_title_padding">10dp</dimen>
+    <dimen name="stock_item_card_name_text_size">30sp</dimen>
+    <dimen name="update_stock_record__header_item_size">15sp</dimen>
+</resources>

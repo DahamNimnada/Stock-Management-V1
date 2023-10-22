@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".activity.SettingsActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:background="@color/white"
+        android:baselineAligned="false">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/backupStorageButton"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/main_activity_item_card_height"
+            android:layout_margin="@dimen/margin_small"
+            app:cardCornerRadius="@dimen/stock_list_item_crd_corner_radius"
+            android:layout_weight="1"
+            app:cardUseCompatPadding="true"
+            app:cardPreventCornerOverlap="true"
+            app:strokeWidth="2dp"
+            app:strokeColor="@color/background"
+            android:elevation="@dimen/stock_list_item_crd_corner_radius"
+            app:cardBackgroundColor="@color/transparent">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/card_background">
+
+            <ImageView
+                android:layout_width="@dimen/main_activity_item_card_image_size"
+                android:layout_height="@dimen/main_activity_item_card_image_size"
+                android:layout_above="@+id/backupText"
+                android:layout_alignParentTop="true"
+                android:layout_centerInParent="true"
+                android:src="@drawable/baseline_backup_24"
+                app:tint="@color/white"
+                tools:ignore="ContentDescription" />
+
+            <TextView
+                android:id="@+id/backupText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/main_activity_button_text_padding"
+                android:text="@string/backup_data_text"
+                android:textAlignment="center"
+                android:textColor="@color/white"
+                android:layout_alignParentBottom="true"
+                android:textSize="@dimen/main_activity_button_text_size"
+                android:textStyle="bold" />
+
+        </RelativeLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/restoreDataButton"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/main_activity_item_card_height"
+            android:layout_margin="@dimen/margin_small"
+            app:cardCornerRadius="@dimen/stock_list_item_crd_corner_radius"
+            android:layout_weight="1"
+            app:cardUseCompatPadding="true"
+            app:cardPreventCornerOverlap="true"
+            app:strokeWidth="2dp"
+            app:strokeColor="@color/background"
+            android:elevation="@dimen/stock_list_item_crd_corner_radius"
+            app:cardBackgroundColor="@color/transparent">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/card_background">
+
+            <ImageView
+                android:layout_width="@dimen/main_activity_item_card_image_size"
+                android:layout_height="@dimen/main_activity_item_card_image_size"
+                android:layout_above="@+id/restoreDataText"
+                android:layout_alignParentTop="true"
+                android:layout_centerInParent="true"
+                android:src="@drawable/baseline_restore_24"
+                app:tint="@color/white"
+                tools:ignore="ContentDescription" />
+
+            <TextView
+                android:id="@+id/restoreDataText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/main_activity_button_text_padding"
+                android:text="@string/restore_data_text"
+                android:textAlignment="center"
+                android:textColor="@color/white"
+                android:layout_alignParentBottom="true"
+                android:textSize="@dimen/main_activity_button_text_size"
+                android:textStyle="bold" />
+
+        </RelativeLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+
+</layout>

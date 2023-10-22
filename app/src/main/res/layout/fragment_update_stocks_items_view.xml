@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context=".fragment.UpdateStockItemView">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/grey_white">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/stockItemsList"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_above="@id/footerButtonView"/>
+
+        <LinearLayout
+            android:id="@+id/footerButtonView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:layout_gravity="start"
+            android:background="@color/cherry_dark_red_without_opacity"
+            android:onClick="updateStockManagerOnBackPressed">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/padding_small"
+                android:text="@string/back"
+                android:textAlignment="center"
+                android:textColor="@color/white"
+                android:textSize="@dimen/add_new_item_activity_form_label_text_size"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+    </RelativeLayout>
+
+</layout>

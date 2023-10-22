@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "821973250227",
+    "firebase_url": "https://android-stock-management-v1-default-rtdb.firebaseio.com",
+    "project_id": "android-stock-management-v1",
+    "storage_bucket": "android-stock-management-v1.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:821973250227:android:7508d3f453c3bc84ec00c6",
+        "android_client_info": {
+          "package_name": "com.example.stock_management_v1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCZSoqp3hVJhr7PWTrcuPjvolmDcit6YAQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
