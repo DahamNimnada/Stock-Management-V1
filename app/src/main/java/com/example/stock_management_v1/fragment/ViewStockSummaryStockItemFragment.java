@@ -18,7 +18,6 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import com.example.stock_management_v1.R;
 import com.example.stock_management_v1.adapter.ViewStockSummaryStockItemListAdapter;
 import com.example.stock_management_v1.data.StockItem;
-import com.example.stock_management_v1.data.StockRecord;
 import com.example.stock_management_v1.databinding.FragmentViewStockSummaryItemsBinding;
 import com.example.stock_management_v1.viewModel.DaoViewModel;
 
@@ -83,13 +82,27 @@ public class ViewStockSummaryStockItemFragment extends Fragment
         adapter.submitList(stockItems);
     }
 
-    private void onStockRecordFetchReceived(List<StockRecord> stockRecords) {
-        Log.d(TAG, stockRecords.toString());
+    private void openSingleStockSummaryDetailedView (int stockItemId){
+        getParentFragmentManager()
+                .beginTransaction()
+                .setReorderingAllowed(true)
+                .replace(requireActivity().requireViewById(R.id.fragment_container_view).getId(),
+                        getFragment(stockItemId))
+                .addToBackStack(null)
+                .commit();
+    }
+
+    private Fragment getFragment (int stockItemId){
+        Fragment fragment = SingleStockSummaryDetailFragment.newInstance();
+        Bundle bundle = new Bundle();
+        bundle.putInt("STOCK_ITEM_ID", stockItemId);
+        fragment.setArguments(bundle);
+
+        return fragment;
     }
 
     @Override
     public void getStockItemId(int stockItemId) {
-        daoViewModel.getStockRecordsBasedOnCategoryId(stockItemId)
-                .observe(getViewLifecycleOwner(), this::onStockRecordFetchReceived);
+        openSingleStockSummaryDetailedView(stockItemId);
     }
 }
