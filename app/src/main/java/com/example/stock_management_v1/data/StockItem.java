@@ -15,16 +15,19 @@ public class StockItem implements Parcelable {
     @PrimaryKey(autoGenerate = true)
     private int id;
     @ColumnInfo(name = "item_name")
-    private final String name;
+    private String name;
     @ColumnInfo(name = "item_variant_availability", defaultValue = "false")
-    private final boolean isVariantsAvailable;
+    private boolean isVariantsAvailable;
     @ColumnInfo(name = "item_variants")
-    private final List<String> variants;
+    private List<String> variants;
 
     public StockItem(String name, boolean isVariantsAvailable, List<String> variants) {
         this.name = name;
         this.isVariantsAvailable = isVariantsAvailable;
         this.variants = variants;
+    }
+
+    public StockItem() {
     }
 
     public void setId(int id) {
@@ -45,6 +48,18 @@ public class StockItem implements Parcelable {
 
     public List<String> getVariants() {
         return variants;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setVariantsAvailable(boolean variantsAvailable) {
+        isVariantsAvailable = variantsAvailable;
+    }
+
+    public void setVariants(List<String> variants) {
+        this.variants = variants;
     }
 
     @NonNull

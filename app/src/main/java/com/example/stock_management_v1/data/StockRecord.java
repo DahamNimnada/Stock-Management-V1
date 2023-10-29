@@ -13,39 +13,39 @@ public class StockRecord implements Parcelable, Comparable<StockRecord> {
     @PrimaryKey(autoGenerate = true)
     private int id;
     @ColumnInfo(name = "stock_record_category_id")
-    private final int categoryId;
+    private int categoryId;
     @ColumnInfo(name = "stock_record_category")
-    private final String category;
+    private String category;
     @ColumnInfo(name = "item_number")
-    private final int itemNumber;
+    private int itemNumber;
     @ColumnInfo(name = "date")
-    private final String date;
+    private String date;
     @ColumnInfo(name = "seller")
-    private final String seller;
+    private String seller;
     @ColumnInfo(name = "item_type")
-    private final String itemType;
+    private String itemType;
     @ColumnInfo(name = "item_weight")
-    private final double itemWeight;
+    private double itemWeight;
     @ColumnInfo(name = "item_stone_name")
-    private final String stoneName;
+    private String stoneName;
     @ColumnInfo(name = "item_image_url")
-    private final String itemImageUrl;
+    private String itemImageUrl;
     @ColumnInfo(name = "stock_availability")
-    private final String stockAvailability;
+    private String stockAvailability;
     @ColumnInfo(name = "item_cost")
-    private final double itemCost;
+    private double itemCost;
     @ColumnInfo(name = "item_selling_price")
-    private final double itemSellingPrice;
+    private double itemSellingPrice;
     @ColumnInfo(name = "item_sold_date")
-    private final String itemSoldDate;
+    private String itemSoldDate;
     @ColumnInfo(name = "invoice_number")
-    private final String invoiceNumber;
+    private String invoiceNumber;
     @ColumnInfo(name = "gifted_not_sold", defaultValue = "false")
-    private final boolean giftedAndNotSold;
+    private boolean giftedAndNotSold;
     @ColumnInfo(name = "item_variant_availability", defaultValue = "false")
-    private final boolean itemVariantAvailability;
+    private boolean itemVariantAvailability;
     @ColumnInfo(name = "item_variant")
-    private final String itemVariant;
+    private String itemVariant;
 
     public StockRecord(int categoryId, String category, int itemNumber, String date, String seller, String itemType, double itemWeight, String stoneName, String itemImageUrl, String stockAvailability, double itemCost, double itemSellingPrice, String itemSoldDate, String invoiceNumber, boolean giftedAndNotSold, boolean itemVariantAvailability, String itemVariant) {
         this.categoryId = categoryId;
@@ -65,6 +65,9 @@ public class StockRecord implements Parcelable, Comparable<StockRecord> {
         this.giftedAndNotSold = giftedAndNotSold;
         this.itemVariantAvailability = itemVariantAvailability;
         this.itemVariant = itemVariant;
+    }
+
+    public StockRecord() {
     }
 
     public void setId(int id) {
@@ -140,6 +143,74 @@ public class StockRecord implements Parcelable, Comparable<StockRecord> {
 
     public String getItemVariant() {
         return itemVariant;
+    }
+
+    public void setCategoryId(int categoryId) {
+        this.categoryId = categoryId;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
+    public void setItemNumber(int itemNumber) {
+        this.itemNumber = itemNumber;
+    }
+
+    public void setDate(String date) {
+        this.date = date;
+    }
+
+    public void setSeller(String seller) {
+        this.seller = seller;
+    }
+
+    public void setItemType(String itemType) {
+        this.itemType = itemType;
+    }
+
+    public void setItemWeight(double itemWeight) {
+        this.itemWeight = itemWeight;
+    }
+
+    public void setStoneName(String stoneName) {
+        this.stoneName = stoneName;
+    }
+
+    public void setItemImageUrl(String itemImageUrl) {
+        this.itemImageUrl = itemImageUrl;
+    }
+
+    public void setStockAvailability(String stockAvailability) {
+        this.stockAvailability = stockAvailability;
+    }
+
+    public void setItemCost(double itemCost) {
+        this.itemCost = itemCost;
+    }
+
+    public void setItemSellingPrice(double itemSellingPrice) {
+        this.itemSellingPrice = itemSellingPrice;
+    }
+
+    public void setItemSoldDate(String itemSoldDate) {
+        this.itemSoldDate = itemSoldDate;
+    }
+
+    public void setInvoiceNumber(String invoiceNumber) {
+        this.invoiceNumber = invoiceNumber;
+    }
+
+    public void setGiftedAndNotSold(boolean giftedAndNotSold) {
+        this.giftedAndNotSold = giftedAndNotSold;
+    }
+
+    public void setItemVariantAvailability(boolean itemVariantAvailability) {
+        this.itemVariantAvailability = itemVariantAvailability;
+    }
+
+    public void setItemVariant(String itemVariant) {
+        this.itemVariant = itemVariant;
     }
 
     @NonNull

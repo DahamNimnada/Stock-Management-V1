@@ -15,17 +15,20 @@ public class ProductItem implements Parcelable {
     @PrimaryKey(autoGenerate = true)
     private int id;
     @ColumnInfo(name = "product_stock_category_id")
-    private final int productCategoryId;
+    private int productCategoryId;
     @ColumnInfo(name = "product_stock_category")
-    private final String productItemCategory;
+    private String productItemCategory;
     @ColumnInfo(name = "product_types")
-    private final List<String> productItemTypes;
+    private List<String> productItemTypes;
 
     public ProductItem(int productCategoryId, String productItemCategory,
                        List<String> productItemTypes) {
         this.productCategoryId = productCategoryId;
         this.productItemCategory = productItemCategory;
         this.productItemTypes = productItemTypes;
+    }
+
+    public ProductItem() {
     }
 
     public void setId(int id) {
@@ -46,6 +49,18 @@ public class ProductItem implements Parcelable {
 
     public List<String> getProductItemTypes() {
         return productItemTypes;
+    }
+
+    public void setProductCategoryId(int productCategoryId) {
+        this.productCategoryId = productCategoryId;
+    }
+
+    public void setProductItemCategory(String productItemCategory) {
+        this.productItemCategory = productItemCategory;
+    }
+
+    public void setProductItemTypes(List<String> productItemTypes) {
+        this.productItemTypes = productItemTypes;
     }
 
     @NonNull
