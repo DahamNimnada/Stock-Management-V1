@@ -1,5 +1,6 @@
 package com.example.stock_management_v1.adapter;
 
+import android.content.Context;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
@@ -7,6 +8,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.DiffUtil;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -22,11 +24,13 @@ public class SingleStockSummaryDetailVariantsAdapter extends
     private static final String TAG = SingleStockSummaryDetailVariantsAdapter.class.getSimpleName();
     private final List<String> products;
     private final List<StockRecord> stockRecords;
+    private final Context context;
     public SingleStockSummaryDetailVariantsAdapter(List<String> products,
-                                                   List<StockRecord> stockRecords) {
+                                                   List<StockRecord> stockRecords, Context context) {
         super(DIFF_CALLBACK);
         this.products = products;
         this.stockRecords = stockRecords;
+        this.context = context;
     }
 
     private static final DiffUtil.ItemCallback<String> DIFF_CALLBACK = new DiffUtil.ItemCallback<String>() {
@@ -58,9 +62,28 @@ public class SingleStockSummaryDetailVariantsAdapter extends
         List<StockRecord> variantBasedStockRecords = getStockRecordsBasedOnVariant(stockVariantItem);
         List<String> getAvailableProducts = getAvailableProducts(variantBasedStockRecords);
 
+        if (!variantBasedStockRecords.isEmpty() && !getAvailableProducts.isEmpty()) {
+            initializeAdapter(getAvailableProducts, variantBasedStockRecords, holder);
+        } else {
+            getAvailableProducts.add("##EMPTY_PRODUCT##");
+            initializeAdapter(getAvailableProducts, variantBasedStockRecords, holder);
+        }
+
         Log.d(TAG, variantBasedStockRecords.toString());
         Log.d(TAG, getAvailableProducts.toString());
 
+    }
+
+    private void initializeAdapter(List<String> products,
+                                   List<StockRecord> stockRecords,
+                                   SingleStockSummaryDetailVariantHolder holder) {
+        Log.d(TAG, "Adapter Created");
+        SingleStockItemProductItemListAdapter adapter;
+        adapter = new SingleStockItemProductItemListAdapter(stockRecords);
+        holder.productItemSummaryRecyclerView.
+                setLayoutManager(new GridLayoutManager(context, 2));
+        holder.productItemSummaryRecyclerView.setAdapter(adapter);
+        adapter.submitList(products);
     }
 
     private List<StockRecord> getStockRecordsBasedOnVariant (String variant){

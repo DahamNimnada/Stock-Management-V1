@@ -42,4 +42,8 @@ public class StockSummaryActivity extends AppCompatActivity {
     public void updateStockManagerOnBackPressed(View view) {
         this.finish();
     }
+
+    public void OnBackPressed(View view) {
+        getSupportFragmentManager().popBackStack();
+    }
 }

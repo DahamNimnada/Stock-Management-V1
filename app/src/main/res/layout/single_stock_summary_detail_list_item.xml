@@ -1,14 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <LinearLayout
+        android:id="@+id/singleStockSummaryDetailParentView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:padding="@dimen/padding_normal">
 
         <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             app:cardUseCompatPadding="true"
             app:cardPreventCornerOverlap="true"
@@ -53,7 +55,8 @@
                     <androidx.recyclerview.widget.RecyclerView
                         android:id="@+id/stockProductsSummaryRecyclerView"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"/>
+                        android:layout_height="wrap_content"
+                        tools:listitem="@layout/single_stock_item_product_list_item"/>
 
                 </LinearLayout>
 

@@ -11,15 +11,17 @@ import androidx.annotation.Nullable;
 import androidx.databinding.DataBindingUtil;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.recyclerview.widget.StaggeredGridLayoutManager;
+import androidx.viewpager2.adapter.FragmentStateAdapter;
 
 import com.example.stock_management_v1.R;
-import com.example.stock_management_v1.adapter.SingleStockSummaryDetailVariantsAdapter;
+import com.example.stock_management_v1.adapter.StockSummaryViewPagerAdapter;
 import com.example.stock_management_v1.data.ProductItem;
 import com.example.stock_management_v1.data.StockItem;
 import com.example.stock_management_v1.data.StockRecord;
 import com.example.stock_management_v1.databinding.FragmentSingleStockSummaryDetailBinding;
 import com.example.stock_management_v1.viewModel.DaoViewModel;
+
+import org.apache.commons.collections4.ListUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,12 +29,12 @@ import java.util.List;
 public class SingleStockSummaryDetailFragment extends Fragment {
 
     private static final String TAG = SingleStockSummaryDetailFragment.class.getSimpleName();
-    private SingleStockSummaryDetailVariantsAdapter adapter;
     private FragmentSingleStockSummaryDetailBinding fragmentBinding;
     private DaoViewModel daoViewModel;
     private int selectedStockItemId;
     private StockItem stockItem;
     private ProductItem productItem;
+    private FragmentStateAdapter pagerAdapter;
 
     public static SingleStockSummaryDetailFragment newInstance() {
         return new SingleStockSummaryDetailFragment();
@@ -82,7 +84,7 @@ public class SingleStockSummaryDetailFragment extends Fragment {
 
     private void onUIUpdateReceived (List<StockRecord> stockRecords){
         Log.d(TAG, "UI Update Received");
-        if (adapter != null) {
+        if (pagerAdapter != null) {
             Log.d(TAG, "Adapter Resumed");
             onAdapterResumed();
         } else {
@@ -92,18 +94,17 @@ public class SingleStockSummaryDetailFragment extends Fragment {
 
     private void initializeStockItemsAdapter (List<StockRecord> stockRecords){
         Log.d(TAG, "Adapter Created");
-        adapter = new SingleStockSummaryDetailVariantsAdapter(productItem.getProductItemTypes(), stockRecords);
-        fragmentBinding.stockItemVariantsRecyclerView.
-                setLayoutManager(new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL));
-        fragmentBinding.stockItemVariantsRecyclerView.setAdapter(adapter);
-        adapter.submitList(getVariantsList());
+        pagerAdapter = new StockSummaryViewPagerAdapter(requireActivity(),
+                getSeperatedVariantList(), productItem.getProductItemTypes(), stockRecords);
+        fragmentBinding.singleStockSummaryViewPager.setAdapter(pagerAdapter);
     }
 
     private void onAdapterResumed (){
-        fragmentBinding.stockItemVariantsRecyclerView.
-                setLayoutManager(new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL));
-        fragmentBinding.stockItemVariantsRecyclerView.setAdapter(adapter);
-        adapter.submitList(getVariantsList());
+        fragmentBinding.singleStockSummaryViewPager.setAdapter(pagerAdapter);
+    }
+
+    private List<List<String>> getSeperatedVariantList (){
+        return ListUtils.partition(getVariantsList(), 4);
     }
 
     private List<String> getVariantsList (){
