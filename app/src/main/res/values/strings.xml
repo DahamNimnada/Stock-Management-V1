@@ -51,4 +51,8 @@
     <string name="stock_item_id_text">#001</string>
     <string name="notify_variants_count_text">This item has %d variants</string>
     <string name="this_item_don_t_have_any_variants_text">This item don\'t have any variants</string>
+    <string name="single_stock_item_product_list_item_in_stock_text">In stock count :</string>
+    <string name="single_stock_item_product_list_item_sold_text">Sold count :</string>
+    <string name="single_stock_item_product_list_item_out_of_stock_text">Out of stock :</string>
+    <string name="empty_stock_text">Empty Stock</string>
 </resources>

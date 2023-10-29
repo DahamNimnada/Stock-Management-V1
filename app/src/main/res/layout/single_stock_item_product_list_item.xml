@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/stockAndProductsUnavailableLayout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/empty_stock_text"
+                android:textSize="35sp"
+                android:textColor="@color/warningRed"
+                android:textStyle="bold"
+                android:textAllCaps="true"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/stockAndProductPresentView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="visible">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardUseCompatPadding="true"
+                app:cardPreventCornerOverlap="true"
+                app:strokeWidth="2dp"
+                app:strokeColor="@color/background"
+                android:elevation="@dimen/stock_list_item_crd_corner_radius"
+                app:cardBackgroundColor="@color/white">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/padding_small">
+
+                    <TextView
+                        android:id="@+id/productListItemCardNameText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentTop="true"
+                        android:layout_centerInParent="true"
+                        android:layout_marginBottom="@dimen/margin_small"
+                        android:padding="@dimen/padding_small"
+                        android:textAllCaps="true"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/stock_item_variant_name_text_size"
+                        android:textStyle="bold" />
+
+                    <RelativeLayout
+                        android:id="@+id/productItemInStockCountArea"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/padding_small"
+                        android:layout_below="@id/productListItemCardNameText">
+
+                        <TextView
+                            android:id="@+id/productListItemCardInStockLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/single_stock_item_product_list_item_in_stock_text"
+                            android:textStyle="bold"
+                            android:textColor="@color/black"
+                            android:textSize="@dimen/stock_item_variant_name_text_size"/>
+
+                        <TextView
+                            android:id="@+id/productListItemCardInStockText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textStyle="bold"
+                            android:textColor="@color/black"
+                            android:layout_toEndOf="@id/productListItemCardInStockLabel"
+                            android:layout_centerInParent="true"
+                            android:layout_marginStart="@dimen/padding_normal"
+                            android:textSize="@dimen/stock_item_variant_name_text_size"/>
+
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/productItemSoldCountArea"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/padding_small"
+                        android:layout_below="@id/productItemInStockCountArea">
+
+                        <TextView
+                            android:id="@+id/productListItemCardSoldLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/single_stock_item_product_list_item_sold_text"
+                            android:textStyle="bold"
+                            android:textColor="@color/black"
+                            android:textSize="@dimen/stock_item_variant_name_text_size"/>
+
+                        <TextView
+                            android:id="@+id/productListItemSoldText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textStyle="bold"
+                            android:textColor="@color/black"
+                            android:layout_toEndOf="@id/productListItemCardSoldLabel"
+                            android:layout_centerInParent="true"
+                            android:layout_marginStart="@dimen/padding_normal"
+                            android:textSize="@dimen/stock_item_variant_name_text_size"/>
+
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/productItemOutOfStockCountArea"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/padding_small"
+                        android:layout_below="@id/productItemSoldCountArea">
+
+                        <TextView
+                            android:id="@+id/productListItemCardOutOfStockLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/single_stock_item_product_list_item_out_of_stock_text"
+                            android:textStyle="bold"
+                            android:textColor="@color/black"
+                            android:textSize="@dimen/stock_item_variant_name_text_size"/>
+
+                        <TextView
+                            android:id="@+id/productListItemOutOfStockText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textStyle="bold"
+                            android:textColor="@color/black"
+                            android:layout_toEndOf="@id/productListItemCardOutOfStockLabel"
+                            android:layout_centerInParent="true"
+                            android:layout_marginStart="@dimen/padding_normal"
+                            android:textSize="@dimen/stock_item_variant_name_text_size"/>
+
+                    </RelativeLayout>
+
+                </RelativeLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</layout>
