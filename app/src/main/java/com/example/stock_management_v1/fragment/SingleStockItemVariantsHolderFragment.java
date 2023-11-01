@@ -64,7 +64,7 @@ public class SingleStockItemVariantsHolderFragment extends Fragment {
     private void initializeStockItemsAdapter (){
         Log.d(TAG, "Adapter Created");
         adapter = new SingleStockItemVariantHolderAdapter(products, stockRecords,
-                requireContext(), stockVariantLists);
+                requireActivity(), stockVariantLists);
         fragmentBinding.singleStockItemVariantsHolder.setAdapter(adapter);
     }
 

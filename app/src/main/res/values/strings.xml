@@ -55,4 +55,7 @@
     <string name="single_stock_item_product_list_item_sold_text">Sold count :</string>
     <string name="single_stock_item_product_list_item_out_of_stock_text">Out of stock :</string>
     <string name="empty_stock_text">Empty Stock</string>
+    <string name="total_cost_text">Total Cost</string>
+    <string name="total_sales_text">Total Sales</string>
+    <string name="profit_text">Profit</string>
 </resources>

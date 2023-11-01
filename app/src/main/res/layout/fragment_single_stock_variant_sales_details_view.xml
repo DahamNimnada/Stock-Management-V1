@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context=".fragment.SingleStockVariantSalesDetailsViewFragment"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/white"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/padding_small"
+            android:background="@color/pop_dialog_grey_btn_pressed"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/productNameHeader"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:textColor="@color/black"
+                android:layout_weight="2"
+                android:textSize="@dimen/stock_item_variant_name_text_size"
+                android:text="@string/product_name_text"
+                android:textAlignment="center"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/totalCostHeader"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="@color/black"
+                android:textAlignment="center"
+                android:text="@string/total_cost_text"
+                android:textSize="@dimen/stock_item_variant_name_text_size"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/totalSalesHeader"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textAlignment="center"
+                android:text="@string/total_sales_text"
+                android:textColor="@color/black"
+                android:textSize="@dimen/stock_item_variant_name_text_size"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/profitOrLossHeader"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:textColor="@color/black"
+                android:textSize="@dimen/stock_item_variant_name_text_size"
+                android:textAlignment="center"
+                android:text="@string/profit_text"
+                android:layout_weight="1"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/padding_normal">
+
+            <LinearLayout
+                android:id="@+id/productSalesDetailList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+        </ScrollView>
+
+    </LinearLayout>
+
+
+</layout>
