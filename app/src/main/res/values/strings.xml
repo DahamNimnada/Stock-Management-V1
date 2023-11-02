@@ -58,4 +58,8 @@
     <string name="total_cost_text">Total Cost</string>
     <string name="total_sales_text">Total Sales</string>
     <string name="profit_text">Profit</string>
+    <string name="calculation_error_text_value">Calculation Error !</string>
+    <string name="total_cost_of_the_stock_formatted_text">Total cost of the stock : %s</string>
+    <string name="total_sold_amount_formatted_text">Total sold amount : %s</string>
+    <string name="total_profit_formatted_text">Total profit : %s</string>
 </resources>

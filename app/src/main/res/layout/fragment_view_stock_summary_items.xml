@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout
+<layout xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:context=".fragment.ViewStockSummaryStockItemFragment"
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
@@ -14,6 +14,31 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_above="@id/footerButtonView"/>
+
+        <LinearLayout
+            android:id="@+id/viewFullStockSalesDetail"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_above="@id/footerButtonView"
+            android:background="@drawable/round_button_wrapper"
+            android:backgroundTint="@color/nephritisGreen"
+            android:layout_alignParentEnd="true"
+            android:layout_margin="@dimen/margin_small"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/baseline_attach_money_24"
+                android:scaleX="1.5"
+                android:scaleY="1.5"
+                android:padding="@dimen/padding_small"
+                android:layout_gravity="center"
+                app:tint="@color/white"
+                tools:ignore="ContentDescription" />
+
+        </LinearLayout>
 
         <LinearLayout
             android:id="@+id/footerButtonView"

@@ -48,6 +48,7 @@ public class ViewStockSummaryStockItemFragment extends Fragment
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         daoViewModel.getStockItemList().observe(getViewLifecycleOwner(), this::onUIUpdateReceived);
+        fragmentBinding.viewFullStockSalesDetail.setOnClickListener(this::openFullStockSalesDataView);
     }
 
     private void onUIUpdateReceived (List<StockItem> stockItems){
@@ -99,6 +100,16 @@ public class ViewStockSummaryStockItemFragment extends Fragment
         fragment.setArguments(bundle);
 
         return fragment;
+    }
+
+    private void openFullStockSalesDataView (View view){
+        getParentFragmentManager()
+                .beginTransaction()
+                .setReorderingAllowed(true)
+                .replace(requireActivity().requireViewById(R.id.fragment_container_view).getId(),
+                        FullStockSalesDataFragment.newInstance())
+                .addToBackStack(null)
+                .commit();
     }
 
     @Override

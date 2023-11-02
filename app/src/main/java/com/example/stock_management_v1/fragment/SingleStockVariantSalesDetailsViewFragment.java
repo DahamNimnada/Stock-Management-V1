@@ -5,6 +5,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -17,6 +18,8 @@ import com.example.stock_management_v1.data.StockRecord;
 import com.example.stock_management_v1.databinding.FragmentSingleStockVariantSalesDetailsViewBinding;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -48,8 +51,43 @@ public class SingleStockVariantSalesDetailsViewFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        if (variantBasedStockRecords != null && availableProducts != null)
+        if (variantBasedStockRecords != null && availableProducts != null) {
+            renderVariantBasedSalesDetails(getFullSalesDetailForVariant());
             Log.d(TAG, "onViewCreated: " + getFullSalesDetailForVariant());
+        } else {
+            Log.d(TAG, "onViewCreated: Null variants and products");
+        }
+    }
+
+    private void renderVariantBasedSalesDetails (List<SalesDetailItem> salesDetailItems){
+        for (SalesDetailItem item : salesDetailItems) {
+            if (item != null) addNewSalesDetailView(item);
+        }
+    }
+
+    private void addNewSalesDetailView (SalesDetailItem salesDetailItem){
+        final View productSalesDetailView =
+                View.inflate(requireActivity(), R.layout.single_sales_item, null);
+        TextView productName = productSalesDetailView.findViewById(R.id.productName);
+        TextView totalCost = productSalesDetailView.findViewById(R.id.totalCost);
+        TextView totalSales = productSalesDetailView.findViewById(R.id.totalSales);
+        TextView totalProfit = productSalesDetailView.findViewById(R.id.profitOrLoss);
+
+        if (salesDetailItem.getProductName() != null) productName.setText(salesDetailItem.getProductName());
+        else productName.setText(R.string.calculation_error_text_value);
+        if (salesDetailItem.getTotalCost() != null)
+            totalCost.setText(getFormattedStringValue(salesDetailItem.getTotalCost()));
+        else totalCost.setText(R.string.calculation_error_text_value);
+        if (salesDetailItem.getTotalSales() != null)
+            totalSales.setText(getFormattedStringValue(salesDetailItem.getTotalSales()));
+        else totalSales.setText(R.string.calculation_error_text_value);
+        if (salesDetailItem.getProfit() != null)
+            totalProfit.setText(getFormattedStringValue(salesDetailItem.getProfit()));
+        else totalProfit.setText(R.string.calculation_error_text_value);
+
+        addColorBasedProfit(totalProfit, salesDetailItem.getProfit());
+        
+        fragmentBinding.productSalesDetailList.addView(productSalesDetailView);
     }
 
     private List<SalesDetailItem> getFullSalesDetailForVariant (){
@@ -67,13 +105,13 @@ public class SingleStockVariantSalesDetailsViewFragment extends Fragment {
 
     private List<Double> getProductBasedStockRecordsCostDetails (List<StockRecord> stockRecords){
         return stockRecords.stream().filter(stockRecord ->
-                !stockRecord.getItemVariant().equals("Out of stock"))
+                !stockRecord.getStockAvailability().equals("Out of stock"))
                 .map(StockRecord::getItemCost).collect(Collectors.toList());
     }
 
     private List<Double> getProductBasedStockRecordsSalesDetails (List<StockRecord> stockRecords){
         return stockRecords.stream().filter(stockRecord ->
-                stockRecord.getItemVariant().equals("Sold") &&
+                stockRecord.getStockAvailability().equals("Sold") &&
                         !stockRecord.isGiftedAndNotSold())
                 .map(StockRecord::getItemSellingPrice).collect(Collectors.toList());
     }
@@ -100,5 +138,24 @@ public class SingleStockVariantSalesDetailsViewFragment extends Fragment {
         BigDecimal totalSales = getTotalValue(productBasedStockRecordsSalesDetails);
         BigDecimal profit = getProfitForTheProduct(totalCost, totalSales);
         return new SalesDetailItem(productName, totalCost, totalSales, profit);
+    }
+
+    private String getFormattedStringValue (BigDecimal bigDecimal){
+        bigDecimal = bigDecimal.setScale(2, RoundingMode.DOWN);
+        DecimalFormat decimalFormat = new DecimalFormat();
+        decimalFormat.setMaximumFractionDigits(2);
+        decimalFormat.setMinimumFractionDigits(0);
+        decimalFormat.setGroupingUsed(false);
+        return "Rs " + decimalFormat.format(bigDecimal);
+    }
+
+    private void addColorBasedProfit (TextView textView, BigDecimal bigDecimal){
+        if (textView != null && bigDecimal != null) {
+            if (bigDecimal.compareTo(BigDecimal.ZERO) > 0) {
+                textView.setTextColor(requireActivity().getColor(R.color.nephritisGreen));
+            } else {
+                textView.setTextColor(requireActivity().getColor(R.color.warningRed));
+            }
+        }
     }
 }

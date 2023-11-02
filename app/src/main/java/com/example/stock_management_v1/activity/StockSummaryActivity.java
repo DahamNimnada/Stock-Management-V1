@@ -38,7 +38,6 @@ public class StockSummaryActivity extends AppCompatActivity {
             Log.d(TAG, "Transaction Continued!");
         }
     }
-
     public void updateStockManagerOnBackPressed(View view) {
         this.finish();
     }
