@@ -6,6 +6,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
+        android:background="@color/background"
+        android:layout_marginBottom="@dimen/margin_small"
         android:baselineAligned="false">
 
         <LinearLayout
@@ -138,6 +140,7 @@
                 android:textAlignment="center"
                 android:text="@string/update_Stock_content_list_item_6"
                 android:textColor="@color/black"
+                android:singleLine="true"
                 android:padding="@dimen/update_stock_content_header_item_padding" />
 
         </LinearLayout>
@@ -189,6 +192,25 @@
 
             <TextView
                 android:id="@+id/costText"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:textAlignment="center"
+                android:textSize="@dimen/update_stock_record__header_item_size"
+                android:text="@string/update_Stock_content_list_item_cost_text"
+                android:textColor="@color/black"
+                android:padding="@dimen/update_stock_content_header_item_padding" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/currentPriceTextContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_weight="1">
+
+            <TextView
+                android:id="@+id/currentPriceTextText"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:textAlignment="center"

@@ -62,4 +62,7 @@
     <string name="total_cost_of_the_stock_formatted_text">Total cost of the stock : %s</string>
     <string name="total_sold_amount_formatted_text">Total sold amount : %s</string>
     <string name="total_profit_formatted_text">Total profit : %s</string>
+    <string name="current_price_text">Current Price</string>
+    <string name="search_records_text">Search Records</string>
+    <string name="backup_settings_text">Backup Settings</string>
 </resources>

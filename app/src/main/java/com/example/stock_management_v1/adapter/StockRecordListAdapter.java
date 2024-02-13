@@ -70,9 +70,6 @@ public class StockRecordListAdapter extends ListAdapter<StockRecord, StockRecord
     public void onBindViewHolder(@NonNull StockRecordListAdapterItemHolder holder, int position) {
         StockRecord stockRecord = getItem(holder.getAbsoluteAdapterPosition());
 
-        if (holder.getAbsoluteAdapterPosition() % 2 == 1) holder.stockRecordContainer
-                .setBackgroundColor(context.getColor(R.color.background));
-
         holder.itemNumberText.setText(String.valueOf(stockRecord.getItemNumber()));
         holder.dateText.setText(stockRecord.getDate());
         holder.sellerNameText.setText(stockRecord.getSeller());

@@ -40,6 +40,10 @@ public class StockRecordRepo {
         return dao.getAllStockRecordsBasedOnCategoryId(categoryId);
     }
 
+    public LiveData<List<StockRecord>> getAllStockRecordBasedOnSellerName (String sellerName){
+        return dao.getAllRecordsBasedOnSellerName(sellerName);
+    }
+
     public LiveData<List<StockRecord>> getAllStockRecords() {
         return allStockRecords;
     }

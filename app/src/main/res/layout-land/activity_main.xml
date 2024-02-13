@@ -12,143 +12,243 @@
         android:background="@color/white"
         android:orientation="horizontal">
 
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/checkStockViewButton"
-            android:layout_width="0dp"
-            android:layout_height="@dimen/main_activity_item_card_height"
-            android:layout_margin="@dimen/margin_small"
-            app:cardCornerRadius="@dimen/stock_list_item_crd_corner_radius"
-            android:layout_weight="1"
-            app:cardUseCompatPadding="true"
-            app:cardPreventCornerOverlap="true"
-            app:strokeWidth="2dp"
-            app:strokeColor="@color/background"
-            android:elevation="@dimen/stock_list_item_crd_corner_radius"
-            app:cardBackgroundColor="@color/transparent">
+        <HorizontalScrollView
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent">
 
-        <RelativeLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="@drawable/card_background">
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center">
 
-            <ImageView
-                android:layout_width="@dimen/main_activity_item_card_image_size"
-                android:layout_height="@dimen/main_activity_item_card_image_size"
-                android:layout_above="@+id/viewStockText"
-                android:layout_alignParentTop="true"
-                android:layout_centerInParent="true"
-                android:src="@drawable/ic_baseline_storage_24"
-                app:tint="@color/white"
-                tools:ignore="ContentDescription" />
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/checkStockViewButton"
+                    android:layout_width="@dimen/main_activity_item_card_height"
+                    android:layout_height="@dimen/main_activity_item_card_height"
+                    android:layout_margin="@dimen/margin_small"
+                    app:cardCornerRadius="@dimen/stock_list_item_crd_corner_radius"
+                    app:cardUseCompatPadding="true"
+                    app:cardPreventCornerOverlap="true"
+                    app:strokeWidth="2dp"
+                    app:strokeColor="@color/background"
+                    android:elevation="@dimen/stock_list_item_crd_corner_radius"
+                    app:cardBackgroundColor="@color/transparent">
 
-            <TextView
-                android:id="@+id/viewStockText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:padding="@dimen/main_activity_button_text_padding"
-                android:text="@string/view_stock_text"
-                android:textAlignment="center"
-                android:textColor="@color/white"
-                android:layout_alignParentBottom="true"
-                android:textSize="@dimen/main_activity_button_text_size"
-                android:textStyle="bold" />
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:background="@drawable/card_background">
 
-        </RelativeLayout>
+                        <ImageView
+                            android:layout_width="@dimen/main_activity_item_card_image_size"
+                            android:layout_height="@dimen/main_activity_item_card_image_size"
+                            android:layout_above="@+id/viewStockText"
+                            android:layout_alignParentTop="true"
+                            android:layout_centerInParent="true"
+                            android:src="@drawable/ic_baseline_storage_24"
+                            app:tint="@color/white"
+                            tools:ignore="ContentDescription" />
 
-        </com.google.android.material.card.MaterialCardView>
+                        <TextView
+                            android:id="@+id/viewStockText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:padding="@dimen/main_activity_button_text_padding"
+                            android:text="@string/view_stock_text"
+                            android:textAlignment="center"
+                            android:textColor="@color/white"
+                            android:layout_alignParentBottom="true"
+                            android:textSize="@dimen/main_activity_button_text_size"
+                            android:textStyle="bold" />
 
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/updateStockViewButton"
-            android:layout_width="0dp"
-            android:layout_height="@dimen/main_activity_item_card_height"
-            android:layout_margin="@dimen/margin_small"
-            app:cardCornerRadius="@dimen/stock_list_item_crd_corner_radius"
-            android:layout_weight="1"
-            app:cardUseCompatPadding="true"
-            app:cardPreventCornerOverlap="true"
-            app:strokeWidth="2dp"
-            app:strokeColor="@color/background"
-            android:elevation="@dimen/stock_list_item_crd_corner_radius"
-            app:cardBackgroundColor="@color/transparent">
+                    </RelativeLayout>
 
-        <RelativeLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="@drawable/card_background">
+                </com.google.android.material.card.MaterialCardView>
 
-            <ImageView
-                android:layout_width="@dimen/main_activity_item_card_image_size"
-                android:layout_height="@dimen/main_activity_item_card_image_size"
-                android:layout_above="@+id/updateStockText"
-                android:layout_alignParentTop="true"
-                android:layout_centerInParent="true"
-                android:src="@drawable/ic_baseline_addchart_24"
-                app:tint="@color/white"
-                tools:ignore="ContentDescription" />
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/updateStockViewButton"
+                    android:layout_width="@dimen/main_activity_item_card_height"
+                    android:layout_height="@dimen/main_activity_item_card_height"
+                    android:layout_margin="@dimen/margin_small"
+                    app:cardCornerRadius="@dimen/stock_list_item_crd_corner_radius"
+                    app:cardUseCompatPadding="true"
+                    app:cardPreventCornerOverlap="true"
+                    app:strokeWidth="2dp"
+                    app:strokeColor="@color/background"
+                    android:elevation="@dimen/stock_list_item_crd_corner_radius"
+                    app:cardBackgroundColor="@color/transparent">
 
-            <TextView
-                android:id="@+id/updateStockText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:padding="@dimen/main_activity_button_text_padding"
-                android:text="@string/update_stock_text"
-                android:textAlignment="center"
-                android:textColor="@color/white"
-                android:textSize="@dimen/main_activity_button_text_size"
-                android:textStyle="bold"
-                android:layout_alignParentBottom="true"/>
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:background="@drawable/card_background">
 
-        </RelativeLayout>
+                        <ImageView
+                            android:layout_width="@dimen/main_activity_item_card_image_size"
+                            android:layout_height="@dimen/main_activity_item_card_image_size"
+                            android:layout_above="@+id/updateStockText"
+                            android:layout_alignParentTop="true"
+                            android:layout_centerInParent="true"
+                            android:src="@drawable/ic_baseline_addchart_24"
+                            app:tint="@color/white"
+                            tools:ignore="ContentDescription" />
 
-        </com.google.android.material.card.MaterialCardView>
+                        <TextView
+                            android:id="@+id/updateStockText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:padding="@dimen/main_activity_button_text_padding"
+                            android:text="@string/update_stock_text"
+                            android:textAlignment="center"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/main_activity_button_text_size"
+                            android:textStyle="bold"
+                            android:layout_alignParentBottom="true"/>
 
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/newItemViewButton"
-            android:layout_width="0dp"
-            android:layout_height="@dimen/main_activity_item_card_height"
-            android:layout_margin="@dimen/margin_small"
-            app:cardCornerRadius="@dimen/stock_list_item_crd_corner_radius"
-            android:layout_weight="1"
-            app:cardUseCompatPadding="true"
-            app:cardPreventCornerOverlap="true"
-            app:strokeWidth="2dp"
-            app:strokeColor="@color/background"
-            android:elevation="@dimen/stock_list_item_crd_corner_radius"
-            app:cardBackgroundColor="@color/transparent">
+                    </RelativeLayout>
 
-        <RelativeLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="@drawable/card_background">
+                </com.google.android.material.card.MaterialCardView>
 
-            <ImageView
-                android:layout_width="@dimen/main_activity_item_card_image_size"
-                android:layout_height="@dimen/main_activity_item_card_image_size"
-                android:layout_above="@+id/addNewItemText"
-                android:layout_alignParentTop="true"
-                android:layout_centerInParent="true"
-                android:src="@drawable/ic_baseline_add_circle_outline_24"
-                app:tint="@color/white"
-                tools:ignore="ContentDescription" />
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/newItemViewButton"
+                    android:layout_width="@dimen/main_activity_item_card_height"
+                    android:layout_height="@dimen/main_activity_item_card_height"
+                    android:layout_margin="@dimen/margin_small"
+                    app:cardCornerRadius="@dimen/stock_list_item_crd_corner_radius"
+                    app:cardUseCompatPadding="true"
+                    app:cardPreventCornerOverlap="true"
+                    app:strokeWidth="2dp"
+                    app:strokeColor="@color/background"
+                    android:elevation="@dimen/stock_list_item_crd_corner_radius"
+                    app:cardBackgroundColor="@color/transparent">
 
-            <TextView
-                android:id="@+id/addNewItemText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:padding="@dimen/main_activity_button_text_padding"
-                android:text="@string/add_new_item_text"
-                android:textAlignment="center"
-                android:textColor="@color/white"
-                android:layout_alignParentBottom="true"
-                android:textSize="@dimen/main_activity_button_text_size"
-                android:textStyle="bold" />
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:background="@drawable/card_background">
 
-        </RelativeLayout>
+                        <ImageView
+                            android:layout_width="@dimen/main_activity_item_card_image_size"
+                            android:layout_height="@dimen/main_activity_item_card_image_size"
+                            android:layout_above="@+id/addNewItemText"
+                            android:layout_alignParentTop="true"
+                            android:layout_centerInParent="true"
+                            android:src="@drawable/ic_baseline_add_circle_outline_24"
+                            app:tint="@color/white"
+                            tools:ignore="ContentDescription" />
 
-        </com.google.android.material.card.MaterialCardView>
+                        <TextView
+                            android:id="@+id/addNewItemText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:padding="@dimen/main_activity_button_text_padding"
+                            android:text="@string/add_new_item_text"
+                            android:textAlignment="center"
+                            android:textColor="@color/white"
+                            android:layout_alignParentBottom="true"
+                            android:textSize="@dimen/main_activity_button_text_size"
+                            android:textStyle="bold" />
+
+                    </RelativeLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/searchButton"
+                    android:layout_width="@dimen/main_activity_item_card_height"
+                    android:layout_height="@dimen/main_activity_item_card_height"
+                    android:layout_margin="@dimen/margin_small"
+                    app:cardCornerRadius="@dimen/stock_list_item_crd_corner_radius"
+                    app:cardUseCompatPadding="true"
+                    app:cardPreventCornerOverlap="true"
+                    app:strokeWidth="2dp"
+                    app:strokeColor="@color/background"
+                    android:elevation="@dimen/stock_list_item_crd_corner_radius"
+                    app:cardBackgroundColor="@color/transparent">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:background="@drawable/card_background">
+
+                        <ImageView
+                            android:layout_width="@dimen/main_activity_item_card_image_size"
+                            android:layout_height="@dimen/main_activity_item_card_image_size"
+                            android:layout_above="@+id/searchText"
+                            android:layout_alignParentTop="true"
+                            android:layout_centerInParent="true"
+                            android:src="@drawable/baseline_search_24"
+                            app:tint="@color/white"
+                            tools:ignore="ContentDescription" />
+
+                        <TextView
+                            android:id="@+id/searchText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:padding="@dimen/main_activity_button_text_padding"
+                            android:text="@string/search_records_text"
+                            android:textAlignment="center"
+                            android:textColor="@color/white"
+                            android:layout_alignParentBottom="true"
+                            android:textSize="@dimen/main_activity_button_text_size"
+                            android:textStyle="bold" />
+
+                    </RelativeLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/backup"
+                    android:layout_width="@dimen/main_activity_item_card_height"
+                    android:layout_height="@dimen/main_activity_item_card_height"
+                    android:layout_margin="@dimen/margin_small"
+                    app:cardCornerRadius="@dimen/stock_list_item_crd_corner_radius"
+                    app:cardUseCompatPadding="true"
+                    app:cardPreventCornerOverlap="true"
+                    app:strokeWidth="2dp"
+                    app:strokeColor="@color/background"
+                    android:elevation="@dimen/stock_list_item_crd_corner_radius"
+                    app:cardBackgroundColor="@color/transparent">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:background="@drawable/card_background">
+
+                        <ImageView
+                            android:layout_width="@dimen/main_activity_item_card_image_size"
+                            android:layout_height="@dimen/main_activity_item_card_image_size"
+                            android:layout_above="@+id/backupText"
+                            android:layout_alignParentTop="true"
+                            android:layout_centerInParent="true"
+                            android:src="@drawable/baseline_backup_24"
+                            app:tint="@color/white"
+                            tools:ignore="ContentDescription" />
+
+                        <TextView
+                            android:id="@+id/backupText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:padding="@dimen/main_activity_button_text_padding"
+                            android:text="@string/backup_settings_text"
+                            android:textAlignment="center"
+                            android:textColor="@color/white"
+                            android:layout_alignParentBottom="true"
+                            android:textSize="@dimen/main_activity_button_text_size"
+                            android:textStyle="bold" />
+
+                    </RelativeLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
+
+        </HorizontalScrollView>
 
     </LinearLayout>
 

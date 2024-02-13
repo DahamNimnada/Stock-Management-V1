@@ -21,12 +21,9 @@ public class MainActivity extends AppCompatActivity {
                 DataBindingUtil.setContentView(this, R.layout.activity_main);
         activityMainBinding.newItemViewButton.setOnClickListener(v -> startAddNewActivity());
         activityMainBinding.updateStockViewButton.setOnClickListener(v -> startUpdateStockActivity());
-        activityMainBinding.checkStockViewButton.setOnLongClickListener(view -> {
-            startSettingsActivity();
-            return true;
-        });
         activityMainBinding.checkStockViewButton.
                 setOnClickListener(v -> startViewStockSummaryActivity());
+        activityMainBinding.backup.setOnClickListener(v -> startSettingsActivity());
     }
 
     private void startAddNewActivity (){

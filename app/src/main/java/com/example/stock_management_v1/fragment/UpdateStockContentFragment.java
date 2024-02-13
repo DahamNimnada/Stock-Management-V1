@@ -5,6 +5,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.SearchView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -21,6 +22,7 @@ import com.example.stock_management_v1.data.ProductItem;
 import com.example.stock_management_v1.data.StockItem;
 import com.example.stock_management_v1.data.StockRecord;
 import com.example.stock_management_v1.databinding.FragmentUpdateStockContentBinding;
+import com.example.stock_management_v1.databinding.StockRecordTableHeaderViewBinding;
 import com.example.stock_management_v1.viewModel.DaoViewModel;
 
 import java.util.ArrayList;
@@ -70,6 +72,39 @@ public class UpdateStockContentFragment extends Fragment implements StockRecordL
                         " Add products and try again");
             });
         }
+
+        if (fragmentBinding.stockRecordSearchBar != null) {
+            fragmentBinding.stockRecordSearchBar.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+                @Override
+                public boolean onQueryTextSubmit(String searchedText) {
+                    fragmentBinding.stockRecordSearchBar.clearFocus();
+                    fetchSearchedStockRecords(searchedText);
+                    return  true;
+                }
+
+                @Override
+                public boolean onQueryTextChange(String s) {
+                    return false;
+                }
+            });
+        }
+
+        if (fragmentBinding.stockRecordSearchBar != null) {
+            fragmentBinding.stockRecordSearchBar.setOnCloseListener(() -> {
+                fragmentBinding.stockRecordSearchBar.clearFocus();
+                fetchStockContent();
+                return true;
+            });
+        }
+    }
+
+    private void fetchSearchedStockRecords (String sellerName){
+        if (sellerName != null) {
+            daoViewModel.getStockRecordsBasedOnSellerName(sellerName)
+                    .observe(getViewLifecycleOwner(), this::onUiUpdate);
+        } else {
+            Log.d(TAG, "fetchSearchedStockRecords: Unable to search, No search Data found!!");
+        }
     }
 
     private void fetchStockContent() {
@@ -103,12 +138,13 @@ public class UpdateStockContentFragment extends Fragment implements StockRecordL
     }
 
     private void checkVariantsAvailability (){
-        if (stockItem != null && fragmentBinding.itemVariantHeader != null) {
+        StockRecordTableHeaderViewBinding headerArea = fragmentBinding.stockContentTableHeaderArea;
+        if (stockItem != null) {
             isVariantsAvailable = stockItem.isVariantsAvailable();
             if (stockItem.isVariantsAvailable()) {
-                fragmentBinding.itemVariantHeader.setVisibility(View.VISIBLE);
+                headerArea.itemVariantHeader.setVisibility(View.VISIBLE);
             } else {
-                fragmentBinding.itemVariantHeader.setVisibility(View.GONE);
+                headerArea.itemVariantHeader.setVisibility(View.GONE);
             }
         }
     }

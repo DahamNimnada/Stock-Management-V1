@@ -93,6 +93,10 @@ public class DaoViewModel extends AndroidViewModel {
         return stockRecordRepo.getAllStockRecordBasedOnCategoryId(categoryId);
     }
 
+    public LiveData<List<StockRecord>> getStockRecordsBasedOnSellerName (String sellerName){
+        return stockRecordRepo.getAllStockRecordBasedOnSellerName(sellerName);
+    }
+
     public LiveData<List<ProductItem>> getAllProductItems() {
         return allProductItems;
     }
