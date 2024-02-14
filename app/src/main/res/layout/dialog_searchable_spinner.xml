@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@color/white"
+        android:padding="@dimen/padding_normal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/select_stone_name_text"
+            android:paddingVertical="@dimen/padding_normal"
+            android:textColor="@color/black"
+            android:textSize="@dimen/add_new_item_activity_form_label_text_size" />
+
+        <EditText
+            android:id="@+id/itemStoneNameSearch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:autofillHints=""
+            android:background="@drawable/edit_text_border"
+            android:inputType="textCapCharacters"
+            android:padding="@dimen/update_stock_item_form_inner_padding"
+            android:textSize="@dimen/add_new_item_activity_form_label_text_size"
+            tools:ignore="LabelFor" />
+
+        <ListView
+            android:id="@+id/searchableSpinnerList"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingVertical="@dimen/padding_normal"/>
+
+    </LinearLayout>
+
+</layout>

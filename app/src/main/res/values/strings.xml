@@ -65,4 +65,5 @@
     <string name="current_price_text">Current Price</string>
     <string name="search_records_text">Search Records</string>
     <string name="backup_settings_text">Backup Settings</string>
+    <string name="select_stone_name_text">Select stone name</string>
 </resources>

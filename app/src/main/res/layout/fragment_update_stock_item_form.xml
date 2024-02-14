@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     tools:context=".fragment.UpdateStockItemFormFragment">
 
@@ -240,6 +241,7 @@
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/stoneNameEditTextContainer"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
@@ -269,6 +271,40 @@
                     android:padding="@dimen/update_stock_item_form_inner_padding"
                     android:textSize="@dimen/add_new_item_activity_form_label_text_size"
                     tools:ignore="LabelFor" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/stoneNameSearchContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/update_stock_item_form_outer_padding">
+
+                <TextView
+                    android:id="@+id/itemStoneSearchLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:padding="@dimen/update_stock_item_form_inner_padding"
+                    android:text="@string/update_stock_content_header_item_stone_name_text"
+                    android:layout_gravity="start"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/add_new_item_activity_form_label_text_size" />
+
+                <TextView
+                    android:id="@+id/itemStoneNameSearch"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="3"
+                    android:layout_marginStart="@dimen/update_stock_item_form_margin_start"
+                    android:padding="@dimen/update_stock_item_form_inner_padding"
+                    android:text="@string/select_stone_name_text"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/add_new_item_activity_form_label_text_size"
+                    android:background="@drawable/edit_text_border"
+                    app:drawableEndCompat="@drawable/baseline_arrow_drop_down_24" />
 
             </LinearLayout>
 

@@ -1,11 +1,18 @@
 package com.example.stock_management_v1.fragment;
 
+import android.app.Dialog;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
+import android.widget.EditText;
+import android.widget.ListView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -34,6 +41,9 @@ public class UpdateStockItemFormFragment extends Fragment {
     private final List<String> stockTypes =
             new ArrayList<>(Arrays.asList("In stock", "Out of stock", "Sold"));
     private StockItem stockItem;
+    private StockItem gemStockItem;
+    private Dialog dialog;
+    private boolean searchableStoneSpinnerAvailability;
 
     public static UpdateStockItemFormFragment newInstance() {
         return new UpdateStockItemFormFragment();
@@ -59,6 +69,8 @@ public class UpdateStockItemFormFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        daoViewModel.getStockItemsBasedOnName("Gems")
+                .observe(getViewLifecycleOwner(), this::saveGemStockRecord);
         setItemTypeSpinnerData();
         setStockItemTypeSpinnerData();
         if (stockItem != null && stockItem.isVariantsAvailable()) {
@@ -80,6 +92,23 @@ public class UpdateStockItemFormFragment extends Fragment {
                 }
             } else Log.d(TAG, "Record cannot have a empty number");
         });
+
+        fragmentBinding.itemStoneNameSearch.setOnClickListener( v -> openSearchableStoneDialog());
+    }
+
+    private void saveGemStockRecord (List<StockItem> stockItems){
+        if (!stockItems.isEmpty()) {
+            this.gemStockItem = stockItems.get(0);
+            setStoneTypeInputOption();
+        } else {
+            fragmentBinding.stoneNameEditTextContainer.setVisibility(View.VISIBLE);
+            fragmentBinding.stoneNameSearchContainer.setVisibility(View.GONE);
+            searchableStoneSpinnerAvailability = false;
+            if (!isAddNewStockRecord) {
+                fragmentBinding.itemStoneNameEditText.setText(String.valueOf(editStockRecord.getStoneName()));
+            }
+            Log.d(TAG, "saveGemStockRecord: No gem stock found!");
+        }
     }
 
     private void saveStockRecord (){
@@ -107,7 +136,6 @@ public class UpdateStockItemFormFragment extends Fragment {
         fragmentBinding.itemDateEditText.setText(editStockRecord.getDate());
         fragmentBinding.itemSellerNameEditText.setText(editStockRecord.getSeller());
         fragmentBinding.itemWeightEditText.setText(String.valueOf(editStockRecord.getItemWeight()));
-        fragmentBinding.itemStoneNameEditText.setText(String.valueOf(editStockRecord.getStoneName()));
         fragmentBinding.itemImageUrlEditText.setText(editStockRecord.getItemImageUrl());
         fragmentBinding.itemCostEditText.setText(String.valueOf(editStockRecord.getItemCost()));
         fragmentBinding.itemSellingPriceEditText
@@ -141,7 +169,9 @@ public class UpdateStockItemFormFragment extends Fragment {
                 getStringValue(fragmentBinding.itemSellerNameEditText.getText().toString()),
                 getStringValue(fragmentBinding.itemTypeSpinner.getText().toString()),
                 getDoubleFromString(fragmentBinding.itemWeightEditText.getText().toString()),
-                getStringValue(fragmentBinding.itemStoneNameEditText.getText().toString()),
+                searchableStoneSpinnerAvailability ?
+                        getStringValue(fragmentBinding.itemStoneNameSearch.getText().toString())
+                        : getStringValue(fragmentBinding.itemStoneNameEditText.getText().toString()),
                 getStringValue(fragmentBinding.itemImageUrlEditText.getText().toString()),
                 getStringValue(fragmentBinding.itemStockTypeSpinner.getText().toString()),
                 getDoubleFromString(fragmentBinding.itemCostEditText.getText().toString()),
@@ -163,7 +193,7 @@ public class UpdateStockItemFormFragment extends Fragment {
         ArrayAdapter<String> adapter =
                 new ArrayAdapter<>(requireActivity(), R.layout.dropdown_list_item,
                         productItem != null ? productItem.getProductItemTypes() : new ArrayList<>());
-        if (productItem != null) fragmentBinding.itemTypeSpinner.setText(productItem.getProductItemTypes().get(0));
+        if (productItem != null && !productItem.getProductItemTypes().isEmpty()) fragmentBinding.itemTypeSpinner.setText(productItem.getProductItemTypes().get(0));
         fragmentBinding.itemTypeSpinner.setAdapter(adapter);
     }
 
@@ -181,6 +211,66 @@ public class UpdateStockItemFormFragment extends Fragment {
                         stockItem.getVariants());
         if (stockItem != null) fragmentBinding.itemVariantSpinner.setText(stockItem.getVariants().get(0));
         fragmentBinding.itemVariantSpinner.setAdapter(adapter);
+    }
+
+    private void setStoneTypeInputOption (){
+        if (gemStockItem.isVariantsAvailable() && !gemStockItem.getVariants().isEmpty()) {
+            fragmentBinding.stoneNameEditTextContainer.setVisibility(View.GONE);
+            fragmentBinding.stoneNameSearchContainer.setVisibility(View.VISIBLE);
+            searchableStoneSpinnerAvailability = true;
+            if (!isAddNewStockRecord) {
+                gemStockItem.getVariants().add(String.valueOf(editStockRecord.getStoneName()));
+                fragmentBinding.itemStoneNameSearch.setText(String.valueOf(editStockRecord.getStoneName()));
+            }
+        } else {
+            fragmentBinding.stoneNameEditTextContainer.setVisibility(View.VISIBLE);
+            fragmentBinding.stoneNameSearchContainer.setVisibility(View.GONE);
+            searchableStoneSpinnerAvailability = false;
+            if (!isAddNewStockRecord) {
+                fragmentBinding.itemStoneNameEditText.setText(String.valueOf(editStockRecord.getStoneName()));
+            }
+        }
+    }
+
+    private void openSearchableStoneDialog (){
+        dialog = new Dialog(requireContext());
+        dialog.setContentView(R.layout.dialog_searchable_spinner);
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setLayout(650, 800);
+            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+        }
+        dialog.show();
+
+        EditText editText = dialog.findViewById(R.id.itemStoneNameSearch);
+        ListView listView = dialog.findViewById(R.id.searchableSpinnerList);
+
+        ArrayAdapter<String> adapter =
+                new ArrayAdapter<>(requireActivity()
+                        , R.layout.dropdown_list_item, gemStockItem.getVariants());
+
+        listView.setAdapter(adapter);
+
+        editText.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+                adapter.getFilter().filter(charSequence);
+            }
+
+            @Override
+            public void afterTextChanged(Editable editable) {
+
+            }
+        });
+
+        listView.setOnItemClickListener((adapterView, view1, i, l) -> {
+            fragmentBinding.itemStoneNameSearch.setText(adapter.getItem(i));
+            dialog.dismiss();
+        });
     }
 
     private int getIntFromString (String string){
