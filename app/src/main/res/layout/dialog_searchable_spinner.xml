@@ -22,6 +22,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:autofillHints=""
+            android:hint="@string/select_stone_name_text"
             android:background="@drawable/edit_text_border"
             android:inputType="textCapCharacters"
             android:padding="@dimen/update_stock_item_form_inner_padding"

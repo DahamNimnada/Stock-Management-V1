@@ -30,6 +30,7 @@ public class SingleStockVariantSalesDetailsViewFragment extends Fragment {
     private FragmentSingleStockVariantSalesDetailsViewBinding fragmentBinding;
     private List<StockRecord> variantBasedStockRecords;
     private List<String> availableProducts;
+    private boolean isProfitCalculatedBasedOnCost;
 
     public static SingleStockVariantSalesDetailsViewFragment newInstance() {
         return new SingleStockVariantSalesDetailsViewFragment();
@@ -44,6 +45,8 @@ public class SingleStockVariantSalesDetailsViewFragment extends Fragment {
         if (getArguments() != null) {
             variantBasedStockRecords = getArguments().getParcelableArrayList("STOCK.RECORD");
             availableProducts = getArguments().getStringArrayList("AVAILABLE.PRODUCTS");
+            isProfitCalculatedBasedOnCost =
+                    getArguments().getBoolean("PROFIT.OPTION.IS.COST", true);
         }
         return fragmentBinding.getRoot();
     }
@@ -104,9 +107,12 @@ public class SingleStockVariantSalesDetailsViewFragment extends Fragment {
     }
 
     private List<Double> getProductBasedStockRecordsCostDetails (List<StockRecord> stockRecords){
-        return stockRecords.stream().filter(stockRecord ->
+        return isProfitCalculatedBasedOnCost ? stockRecords.stream().filter(stockRecord ->
                 !stockRecord.getStockAvailability().equals("Out of stock"))
-                .map(StockRecord::getItemCost).collect(Collectors.toList());
+                .map(StockRecord::getItemCost).collect(Collectors.toList()) :
+                stockRecords.stream().filter(stockRecord ->
+                        !stockRecord.getStockAvailability().equals("Out of stock"))
+                .map(StockRecord::getItemMarketValue).collect(Collectors.toList());
     }
 
     private List<Double> getProductBasedStockRecordsSalesDetails (List<StockRecord> stockRecords){

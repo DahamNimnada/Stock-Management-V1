@@ -16,11 +16,16 @@ import com.example.stock_management_v1.R;
 import com.example.stock_management_v1.data.StockRecord;
 import com.example.stock_management_v1.databinding.UpdateStockContentListItemBinding;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
 public class StockRecordListAdapter extends ListAdapter<StockRecord, StockRecordListAdapter.StockRecordListAdapterItemHolder> {
 
     private final StockRecordAdapterListener adapterListener;
     private final Context context;
     private final boolean isVariantsAvailable;
+    private final DateTimeFormatter dateInputFormatter = DateTimeFormatter.ofPattern("yyyyMMdd");
+    private final DateTimeFormatter dateOutFormatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
     public StockRecordListAdapter(StockRecordAdapterListener adapterListener, boolean isVariantsAvailable, Context context) {
         super(DIFF_CALLBACK);
         this.adapterListener = adapterListener;
@@ -52,7 +57,8 @@ public class StockRecordListAdapter extends ListAdapter<StockRecord, StockRecord
                     oldItem.getInvoiceNumber().equals(newItem.getInvoiceNumber()) &&
                     oldItem.isGiftedAndNotSold() == newItem.isGiftedAndNotSold() &&
                     oldItem.isItemVariantAvailability() == newItem.isItemVariantAvailability() &&
-                    oldItem.getItemVariant().equals(newItem.getItemVariant());
+                    oldItem.getItemVariant().equals(newItem.getItemVariant()) &&
+                    oldItem.getItemMarketValue() == newItem.getItemMarketValue();
                 }
             };
 
@@ -68,10 +74,18 @@ public class StockRecordListAdapter extends ListAdapter<StockRecord, StockRecord
 
     @Override
     public void onBindViewHolder(@NonNull StockRecordListAdapterItemHolder holder, int position) {
+        LocalDate date;
         StockRecord stockRecord = getItem(holder.getAbsoluteAdapterPosition());
 
         holder.itemNumberText.setText(String.valueOf(stockRecord.getItemNumber()));
-        holder.dateText.setText(stockRecord.getDate());
+
+        if (!stockRecord.getDate().isEmpty()) {
+            date = LocalDate.parse(stockRecord.getDate(), dateInputFormatter);
+            holder.dateText.setText(dateOutFormatter.format(date));
+        } else {
+            holder.dateText.setText(stockRecord.getDate());
+        }
+
         holder.sellerNameText.setText(stockRecord.getSeller());
         holder.typeText.setText(stockRecord.getItemType());
         String weight = String.valueOf(stockRecord.getItemWeight());
@@ -87,11 +101,22 @@ public class StockRecordListAdapter extends ListAdapter<StockRecord, StockRecord
         holder.costText.setText(String.format(context.
                 getString(R.string.update_Stock_content_list_item_cost_text),
                 cost));
+        String marketValue = String.valueOf(stockRecord.getItemMarketValue());
+        holder.itemMarketValueText.setText(String.format(context.
+                        getString(R.string.update_Stock_content_list_item_cost_text),
+                marketValue));
         String sellingPrice = String.valueOf(stockRecord.getItemSellingPrice());
         holder.sellingPriceText.setText(String.format(context.
                         getString(R.string.update_Stock_content_list_item_cost_text),
                 sellingPrice));
-        holder.soldDateText.setText(stockRecord.getItemSoldDate());
+
+        if (!stockRecord.getItemSoldDate().isEmpty()) {
+            date = LocalDate.parse(stockRecord.getItemSoldDate(), dateInputFormatter);
+            holder.soldDateText.setText(dateOutFormatter.format(date));
+        } else {
+            holder.soldDateText.setText(stockRecord.getItemSoldDate());
+        }
+
         holder.invoiceNumberText.setText(stockRecord.getInvoiceNumber());
 
         holder.stockRecordContainer.setOnLongClickListener(view -> {
@@ -116,7 +141,7 @@ public class StockRecordListAdapter extends ListAdapter<StockRecord, StockRecord
 
         private final TextView itemNumberText, dateText, sellerNameText, typeText, itemWeightText,
                 stoneNameText, imageLink, itemStockText, costText, sellingPriceText, soldDateText,
-                invoiceNumberText, variantText;
+                invoiceNumberText, variantText, itemMarketValueText;
 
         private final LinearLayout stockRecordContainer;
         public StockRecordListAdapterItemHolder(@NonNull UpdateStockContentListItemBinding viewBinding) {
@@ -136,6 +161,7 @@ public class StockRecordListAdapter extends ListAdapter<StockRecord, StockRecord
             this.invoiceNumberText = viewBinding.invoiceNumberText;
             this.stockRecordContainer = viewBinding.stockRecordContainer;
             this.variantText = viewBinding.variantText;
+            this.itemMarketValueText = viewBinding.marketValueText;
         }
     }
 

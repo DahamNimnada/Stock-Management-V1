@@ -1,7 +1,10 @@
 package com.example.stock_management_v1.adapter;
 
 import android.app.Activity;
+import android.app.Dialog;
 import android.content.Context;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -20,6 +23,7 @@ import com.example.stock_management_v1.R;
 import com.example.stock_management_v1.activity.StockSummaryActivity;
 import com.example.stock_management_v1.data.StockRecord;
 import com.example.stock_management_v1.fragment.SingleStockVariantSalesDetailsViewFragment;
+import com.google.android.material.card.MaterialCardView;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -86,7 +90,7 @@ public class SingleStockItemVariantHolderAdapter extends BaseAdapter {
         }
 
         viewSalesButton.setOnClickListener(v ->
-                startSalesView(variantBasedStockRecords, getAvailableProducts));
+                openProfitSelectionDialog(variantBasedStockRecords, getAvailableProducts));
 
         Log.d(TAG, variantBasedStockRecords.toString());
         Log.d(TAG, getAvailableProducts.toString());
@@ -122,23 +126,50 @@ public class SingleStockItemVariantHolderAdapter extends BaseAdapter {
                 .collect(Collectors.toList());
     }
 
-    private void startSalesView (List<StockRecord> stockRecords, List<String> products){
+    private void startSalesView (List<StockRecord> stockRecords, List<String> products,
+                                 boolean profitOptionIsCost){
         FragmentManager fragmentManager =
                 ((StockSummaryActivity) activity).getSupportFragmentManager();
         fragmentManager
                 .beginTransaction()
                 .setReorderingAllowed(true)
                 .add(activity.requireViewById(R.id.fragment_container_view).getId(),
-                        getFragment(stockRecords, products), "TAG")
+                        getFragment(stockRecords, products, profitOptionIsCost), "TAG")
                 .addToBackStack(null)
                 .commit();
     }
 
-    private Fragment getFragment (List<StockRecord> stockRecords, List<String> products){
+    private void openProfitSelectionDialog (List<StockRecord> variantBasedStockRecords,
+                                            List<String> getAvailableProducts){
+        Dialog dialog = new Dialog(activity);
+        dialog.setContentView(R.layout.dialog_stock_profit_filter_options);
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setLayout(1000, 800);
+            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.WHITE));
+        }
+        dialog.show();
+
+        MaterialCardView profitBasedOnCostButton, profitBasedOnMarketValueButton;
+        profitBasedOnCostButton = dialog.findViewById(R.id.profitBasedOnCostButton);
+        profitBasedOnMarketValueButton = dialog.findViewById(R.id.profitBasedOnMarketValueButton);
+
+        profitBasedOnCostButton.setOnClickListener( v -> {
+            dialog.dismiss();
+            startSalesView(variantBasedStockRecords, getAvailableProducts, true);
+        });
+        profitBasedOnMarketValueButton.setOnClickListener(v -> {
+            dialog.dismiss();
+            startSalesView(variantBasedStockRecords, getAvailableProducts,false);
+        });
+    }
+
+    private Fragment getFragment (List<StockRecord> stockRecords, List<String> products,
+                                  boolean profitOptionIsCost){
         Fragment fragment = SingleStockVariantSalesDetailsViewFragment.newInstance();
         Bundle bundle = new Bundle();
         bundle.putParcelableArrayList("STOCK.RECORD", new ArrayList<>(stockRecords));
         bundle.putStringArrayList("AVAILABLE.PRODUCTS", new ArrayList<>(products));
+        bundle.putBoolean("PROFIT.OPTION.IS.COST", profitOptionIsCost);
         fragment.setArguments(bundle);
         return fragment;
     }

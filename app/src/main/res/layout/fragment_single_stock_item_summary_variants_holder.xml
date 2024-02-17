@@ -10,13 +10,13 @@
 
         <GridView
             android:id="@+id/singleStockItemVariantsHolder"
-            android:layout_height="match_parent"
             android:layout_width="match_parent"
-            android:numColumns="1"
+            android:layout_height="match_parent"
+            android:layout_above="@id/footerButtonView"
             android:layout_alignParentTop="true"
             android:layout_centerInParent="true"
-            android:layout_above="@id/footerButtonView"
-            tools:listitem="@layout/single_stock_summary_detail_list_item"/>
+            android:numColumns="1"
+            tools:listitem="@layout/single_stock_summary_detail_list_item" />
 
         <LinearLayout
             android:id="@+id/footerButtonView"

@@ -140,6 +140,8 @@ public class UpdateStockItemFormFragment extends Fragment {
         fragmentBinding.itemCostEditText.setText(String.valueOf(editStockRecord.getItemCost()));
         fragmentBinding.itemSellingPriceEditText
                 .setText(String.valueOf(editStockRecord.getItemSellingPrice()));
+        fragmentBinding.itemMarketValueEditText
+                .setText(String.valueOf(editStockRecord.getItemMarketValue()));
         fragmentBinding.itemSoldDateEditText.setText(editStockRecord.getItemSoldDate());
         fragmentBinding.itemInvoiceNoEditText.setText(editStockRecord.getInvoiceNumber());
         fragmentBinding.switchCompact.setChecked(editStockRecord.isGiftedAndNotSold());
@@ -181,7 +183,8 @@ public class UpdateStockItemFormFragment extends Fragment {
                 fragmentBinding.switchCompact.isChecked(),
                 variantAvailability,
                 variantAvailability ? getStringValue(fragmentBinding.itemVariantSpinner
-                        .getText().toString()) : "");
+                        .getText().toString()) : "",
+                getDoubleFromString(fragmentBinding.itemMarketValueEditText.getText().toString()));
 
         if (!isAddNewStockRecord && editStockRecord != null)
             stockRecord.setId(editStockRecord.getId());

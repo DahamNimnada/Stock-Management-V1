@@ -46,8 +46,10 @@ public class StockRecord implements Parcelable, Comparable<StockRecord> {
     private boolean itemVariantAvailability;
     @ColumnInfo(name = "item_variant")
     private String itemVariant;
+    @ColumnInfo(name = "item_market_value")
+    private double itemMarketValue;
 
-    public StockRecord(int categoryId, String category, int itemNumber, String date, String seller, String itemType, double itemWeight, String stoneName, String itemImageUrl, String stockAvailability, double itemCost, double itemSellingPrice, String itemSoldDate, String invoiceNumber, boolean giftedAndNotSold, boolean itemVariantAvailability, String itemVariant) {
+    public StockRecord(int categoryId, String category, int itemNumber, String date, String seller, String itemType, double itemWeight, String stoneName, String itemImageUrl, String stockAvailability, double itemCost, double itemSellingPrice, String itemSoldDate, String invoiceNumber, boolean giftedAndNotSold, boolean itemVariantAvailability, String itemVariant, double itemMarketValue) {
         this.categoryId = categoryId;
         this.category = category;
         this.itemNumber = itemNumber;
@@ -65,6 +67,7 @@ public class StockRecord implements Parcelable, Comparable<StockRecord> {
         this.giftedAndNotSold = giftedAndNotSold;
         this.itemVariantAvailability = itemVariantAvailability;
         this.itemVariant = itemVariant;
+        this.itemMarketValue = itemMarketValue;
     }
 
     public StockRecord() {
@@ -213,6 +216,14 @@ public class StockRecord implements Parcelable, Comparable<StockRecord> {
         this.itemVariant = itemVariant;
     }
 
+    public double getItemMarketValue() {
+        return itemMarketValue;
+    }
+
+    public void setItemMarketValue(double itemMarketValue) {
+        this.itemMarketValue = itemMarketValue;
+    }
+
     @NonNull
     @Override
     public String toString() {
@@ -234,7 +245,8 @@ public class StockRecord implements Parcelable, Comparable<StockRecord> {
                 ", invoiceNumber='" + invoiceNumber + '\'' +
                 ", giftedAndNotSold=" + giftedAndNotSold +
                 ", itemVariantAvailability=" + itemVariantAvailability +
-                ", itemVariant=" + itemVariant +
+                ", itemVariant=" + itemVariant + '\'' +
+                ", itemMarketValue=" + itemMarketValue +
                 '}';
     }
 
@@ -257,6 +269,7 @@ public class StockRecord implements Parcelable, Comparable<StockRecord> {
         giftedAndNotSold = in.readByte() != 0;
         itemVariantAvailability = in.readByte() != 0;
         itemVariant = in.readString();
+        itemMarketValue = in.readDouble();
     }
 
     public static final Creator<StockRecord> CREATOR = new Creator<StockRecord>() {
@@ -296,6 +309,7 @@ public class StockRecord implements Parcelable, Comparable<StockRecord> {
         parcel.writeByte((byte) (isGiftedAndNotSold() ? 1 : 0));
         parcel.writeByte((byte) (isItemVariantAvailability() ? 1: 0));
         parcel.writeString(getItemVariant());
+        parcel.writeDouble(getItemMarketValue());
     }
 
     @Override

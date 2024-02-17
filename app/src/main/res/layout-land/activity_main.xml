@@ -164,6 +164,7 @@
                     app:cardCornerRadius="@dimen/stock_list_item_crd_corner_radius"
                     app:cardUseCompatPadding="true"
                     app:cardPreventCornerOverlap="true"
+                    android:visibility="gone"
                     app:strokeWidth="2dp"
                     app:strokeColor="@color/background"
                     android:elevation="@dimen/stock_list_item_crd_corner_radius"

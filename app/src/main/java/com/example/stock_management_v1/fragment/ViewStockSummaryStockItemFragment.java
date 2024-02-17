@@ -1,6 +1,9 @@
 package com.example.stock_management_v1.fragment;
 
+import android.app.Dialog;
 import android.content.res.Configuration;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -20,6 +23,7 @@ import com.example.stock_management_v1.adapter.ViewStockSummaryStockItemListAdap
 import com.example.stock_management_v1.data.StockItem;
 import com.example.stock_management_v1.databinding.FragmentViewStockSummaryItemsBinding;
 import com.example.stock_management_v1.viewModel.DaoViewModel;
+import com.google.android.material.card.MaterialCardView;
 
 import java.util.List;
 
@@ -48,7 +52,7 @@ public class ViewStockSummaryStockItemFragment extends Fragment
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         daoViewModel.getStockItemList().observe(getViewLifecycleOwner(), this::onUIUpdateReceived);
-        fragmentBinding.viewFullStockSalesDetail.setOnClickListener(this::openFullStockSalesDataView);
+        fragmentBinding.viewFullStockSalesDetail.setOnClickListener(this::openProfitSelectionDialog);
     }
 
     private void onUIUpdateReceived (List<StockItem> stockItems){
@@ -102,14 +106,45 @@ public class ViewStockSummaryStockItemFragment extends Fragment
         return fragment;
     }
 
-    private void openFullStockSalesDataView (View view){
+    private void openFullStockSalesDataView (boolean profitOptionIsCost){
         getParentFragmentManager()
                 .beginTransaction()
                 .setReorderingAllowed(true)
                 .replace(requireActivity().requireViewById(R.id.fragment_container_view).getId(),
-                        FullStockSalesDataFragment.newInstance())
+                        getStockSalesDataFragment(profitOptionIsCost))
                 .addToBackStack(null)
                 .commit();
+    }
+
+    private Fragment getStockSalesDataFragment (boolean profitOptionIsCost){
+        Fragment fragment = FullStockSalesDataFragment.newInstance();
+        Bundle bundle = new Bundle();
+        bundle.putBoolean("PROFIT.OPTION.IS.COST", profitOptionIsCost);
+        fragment.setArguments(bundle);
+        return fragment;
+    }
+
+    private void openProfitSelectionDialog (View view){
+        Dialog dialog = new Dialog(requireContext());
+        dialog.setContentView(R.layout.dialog_stock_profit_filter_options);
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setLayout(1000, 800);
+            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.WHITE));
+        }
+        dialog.show();
+
+        MaterialCardView profitBasedOnCostButton, profitBasedOnMarketValueButton;
+        profitBasedOnCostButton = dialog.findViewById(R.id.profitBasedOnCostButton);
+        profitBasedOnMarketValueButton = dialog.findViewById(R.id.profitBasedOnMarketValueButton);
+
+        profitBasedOnCostButton.setOnClickListener( v -> {
+            dialog.dismiss();
+            openFullStockSalesDataView(true);
+        });
+        profitBasedOnMarketValueButton.setOnClickListener(v -> {
+            dialog.dismiss();
+            openFullStockSalesDataView(false);
+        });
     }
 
     @Override

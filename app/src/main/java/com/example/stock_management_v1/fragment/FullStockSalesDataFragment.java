@@ -26,6 +26,7 @@ import java.util.stream.Collectors;
 public class FullStockSalesDataFragment extends Fragment {
     private FragmentFullStockSalesDataBinding fragmentBinding;
     private DaoViewModel daoViewModel;
+    private boolean isProfitCalculatedBasedOnCost;
 
     public static FullStockSalesDataFragment newInstance() {
         return new FullStockSalesDataFragment();
@@ -38,6 +39,10 @@ public class FullStockSalesDataFragment extends Fragment {
         fragmentBinding = DataBindingUtil.inflate(inflater,
                 R.layout.fragment_full_stock_sales_data, container, false);
         daoViewModel = new ViewModelProvider(this).get(DaoViewModel.class);
+        if (getArguments() != null) {
+            isProfitCalculatedBasedOnCost =
+                    getArguments().getBoolean("PROFIT.OPTION.IS.COST", true);
+        }
         return fragmentBinding.getRoot();
     }
 
@@ -66,9 +71,12 @@ public class FullStockSalesDataFragment extends Fragment {
     }
 
     private List<Double> getProductBasedStockRecordsCostDetails (List<StockRecord> stockRecords){
-        return stockRecords.stream().filter(stockRecord ->
+        return isProfitCalculatedBasedOnCost ? stockRecords.stream().filter(stockRecord ->
                         !stockRecord.getStockAvailability().equals("Out of stock"))
-                .map(StockRecord::getItemCost).collect(Collectors.toList());
+                .map(StockRecord::getItemCost).collect(Collectors.toList()) :
+                stockRecords.stream().filter(stockRecord ->
+                                !stockRecord.getStockAvailability().equals("Out of stock"))
+                .map(StockRecord::getItemMarketValue).collect(Collectors.toList());
     }
 
     private List<Double> getProductBasedStockRecordsSalesDetails (List<StockRecord> stockRecords){

@@ -140,7 +140,6 @@
                 android:textAlignment="center"
                 android:text="@string/update_Stock_content_list_item_6"
                 android:textColor="@color/black"
-                android:singleLine="true"
                 android:padding="@dimen/update_stock_content_header_item_padding" />
 
         </LinearLayout>
@@ -203,14 +202,14 @@
         </LinearLayout>
 
         <LinearLayout
-            android:id="@+id/currentPriceTextContainer"
+            android:id="@+id/marketValueTextContainer"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_gravity="center_vertical"
             android:layout_weight="1">
 
             <TextView
-                android:id="@+id/currentPriceTextText"
+                android:id="@+id/marketValueText"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:textAlignment="center"

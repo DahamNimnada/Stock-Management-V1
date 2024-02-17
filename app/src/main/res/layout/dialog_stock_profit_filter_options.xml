@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/view_profit_based_on_text"
+            android:textAlignment="center"
+            android:textColor="@color/black"
+            android:textSize="@dimen/main_activity_button_text_size"
+            android:padding="@dimen/padding_small"
+            android:fontFamily="sans-serif-medium"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/profitBasedOnCostButton"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/main_activity_item_card_height"
+                android:layout_weight="1"
+                android:layout_margin="@dimen/margin_small"
+                app:cardCornerRadius="@dimen/stock_list_item_crd_corner_radius"
+                app:cardUseCompatPadding="true"
+                app:cardPreventCornerOverlap="true"
+                app:strokeWidth="2dp"
+                app:strokeColor="@color/background"
+                android:elevation="@dimen/stock_list_item_crd_corner_radius"
+                app:cardBackgroundColor="@color/transparent">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/card_background">
+
+                    <TextView
+                        android:id="@+id/viewStockText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/main_activity_button_text_padding"
+                        android:text="@string/total_cost_text"
+                        android:textAlignment="center"
+                        android:textColor="@color/white"
+                        android:layout_centerInParent="true"
+                        android:textSize="@dimen/main_activity_button_text_size"
+                        android:textStyle="bold" />
+
+                </RelativeLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/profitBasedOnMarketValueButton"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/main_activity_item_card_height"
+                android:layout_weight="1"
+                android:layout_margin="@dimen/margin_small"
+                app:cardCornerRadius="@dimen/stock_list_item_crd_corner_radius"
+                app:cardUseCompatPadding="true"
+                app:cardPreventCornerOverlap="true"
+                app:strokeWidth="2dp"
+                app:strokeColor="@color/background"
+                android:elevation="@dimen/stock_list_item_crd_corner_radius"
+                app:cardBackgroundColor="@color/transparent">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/card_background">
+
+                    <TextView
+                        android:id="@+id/viewStockText1"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/main_activity_button_text_padding"
+                        android:text="@string/market_value_text"
+                        android:textAlignment="center"
+                        android:textColor="@color/white"
+                        android:layout_centerInParent="true"
+                        android:textSize="@dimen/main_activity_button_text_size"
+                        android:textStyle="bold" />
+
+                </RelativeLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</layout>
