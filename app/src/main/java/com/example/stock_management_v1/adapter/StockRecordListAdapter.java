@@ -16,8 +16,10 @@ import com.example.stock_management_v1.R;
 import com.example.stock_management_v1.data.StockRecord;
 import com.example.stock_management_v1.databinding.UpdateStockContentListItemBinding;
 
+import java.text.ParseException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 
 public class StockRecordListAdapter extends ListAdapter<StockRecord, StockRecordListAdapter.StockRecordListAdapterItemHolder> {
 
@@ -26,6 +28,8 @@ public class StockRecordListAdapter extends ListAdapter<StockRecord, StockRecord
     private final boolean isVariantsAvailable;
     private final DateTimeFormatter dateInputFormatter = DateTimeFormatter.ofPattern("yyyyMMdd");
     private final DateTimeFormatter dateOutFormatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
+    private static final java.text.SimpleDateFormat simpleDateFormat =
+            new java.text.SimpleDateFormat("yyyyMMdd", Locale.ENGLISH);
     public StockRecordListAdapter(StockRecordAdapterListener adapterListener, boolean isVariantsAvailable, Context context) {
         super(DIFF_CALLBACK);
         this.adapterListener = adapterListener;
@@ -80,8 +84,12 @@ public class StockRecordListAdapter extends ListAdapter<StockRecord, StockRecord
         holder.itemNumberText.setText(String.valueOf(stockRecord.getItemNumber()));
 
         if (!stockRecord.getDate().isEmpty()) {
-            date = LocalDate.parse(stockRecord.getDate(), dateInputFormatter);
-            holder.dateText.setText(dateOutFormatter.format(date));
+            if (stockRecord.getDate().length() == 8 && verifyDateInput(stockRecord.getDate())) {
+                date = LocalDate.parse(stockRecord.getDate(), dateInputFormatter);
+                holder.dateText.setText(dateOutFormatter.format(date));
+            } else {
+                holder.dateText.setText(stockRecord.getDate());
+            }
         } else {
             holder.dateText.setText(stockRecord.getDate());
         }
@@ -111,8 +119,13 @@ public class StockRecordListAdapter extends ListAdapter<StockRecord, StockRecord
                 sellingPrice));
 
         if (!stockRecord.getItemSoldDate().isEmpty()) {
-            date = LocalDate.parse(stockRecord.getItemSoldDate(), dateInputFormatter);
-            holder.soldDateText.setText(dateOutFormatter.format(date));
+            if (stockRecord.getItemSoldDate().length() == 8 &&
+                    verifyDateInput(stockRecord.getItemSoldDate())) {
+                date = LocalDate.parse(stockRecord.getItemSoldDate(), dateInputFormatter);
+                holder.soldDateText.setText(dateOutFormatter.format(date));
+            } else {
+                holder.soldDateText.setText(stockRecord.getItemSoldDate());
+            }
         } else {
             holder.soldDateText.setText(stockRecord.getItemSoldDate());
         }
@@ -135,6 +148,20 @@ public class StockRecordListAdapter extends ListAdapter<StockRecord, StockRecord
         } else {
             binding.variantTextContainer.setVisibility(View.GONE);
         }
+    }
+
+    private boolean verifyDateInput(String input) {
+        if (input != null) {
+            try {
+                java.util.Date ret = simpleDateFormat.parse(input.trim());
+                if (ret != null && simpleDateFormat.format(ret).equals(input.trim())) {
+                    return true;
+                }
+            } catch (ParseException e) {
+                e.printStackTrace();
+            }
+        }
+        return false;
     }
 
     public static class StockRecordListAdapterItemHolder extends RecyclerView.ViewHolder {
