@@ -9,8 +9,8 @@ android {
         applicationId "com.example.stock_management_v1"
         minSdk 29
         targetSdk 33
-        versionCode 1
-        versionName "0.0.3.RELEASE"
+        versionCode 4
+        versionName "0.0.4.RELEASE"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
 
