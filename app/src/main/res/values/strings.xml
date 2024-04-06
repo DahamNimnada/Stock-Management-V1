@@ -69,4 +69,6 @@
     <string name="market_value_text">Market Value</string>
     <string name="cost_text">Cost</string>
     <string name="view_profit_based_on_text">View profit based on</string>
+    <string name="select_image_text">Select Image</string>
+    <string name="view_image_text">View Image</string>
 </resources>

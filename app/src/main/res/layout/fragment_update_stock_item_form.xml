@@ -325,17 +325,20 @@
                     android:textColor="@color/black"
                     android:textSize="@dimen/add_new_item_activity_form_label_text_size" />
 
-                <EditText
-                    android:id="@+id/itemImageUrlEditText"
+                <TextView
+                    android:id="@+id/itemImageUrlText"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/update_stock_item_form_margin_start"
                     android:layout_weight="3"
                     android:autofillHints=""
+                    android:tag=""
+                    android:text="@string/select_image_text"
                     android:background="@drawable/edit_text_border"
-                    android:inputType="text"
                     android:padding="@dimen/update_stock_item_form_inner_padding"
                     android:textSize="@dimen/add_new_item_activity_form_label_text_size"
+                    android:textColor="@color/black"
+                    android:gravity="center_horizontal"
                     tools:ignore="LabelFor,TextFields" />
 
             </LinearLayout>

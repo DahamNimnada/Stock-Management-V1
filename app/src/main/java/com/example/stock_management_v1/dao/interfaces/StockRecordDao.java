@@ -28,6 +28,6 @@ public interface StockRecordDao {
     @Query("SELECT * FROM stock_item_records WHERE stock_record_category_id = :categoryId")
     LiveData<List<StockRecord>> getAllStockRecordsBasedOnCategoryId (int categoryId);
 
-    @Query("SELECT * FROM stock_item_records WHERE seller = :sellerName")
+    @Query("SELECT * FROM stock_item_records WHERE seller LIKE '%' || :sellerName || '%'")
     LiveData<List<StockRecord>> getAllRecordsBasedOnSellerName (String sellerName);
 }

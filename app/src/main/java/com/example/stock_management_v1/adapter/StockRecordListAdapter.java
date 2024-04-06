@@ -1,9 +1,14 @@
 package com.example.stock_management_v1.adapter;
 
+import android.app.Dialog;
 import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -16,13 +21,14 @@ import com.example.stock_management_v1.R;
 import com.example.stock_management_v1.data.StockRecord;
 import com.example.stock_management_v1.databinding.UpdateStockContentListItemBinding;
 
+import java.io.File;
 import java.text.ParseException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
 public class StockRecordListAdapter extends ListAdapter<StockRecord, StockRecordListAdapter.StockRecordListAdapterItemHolder> {
-
+    public static final String TAG = StockRecordListAdapter.class.getSimpleName();
     private final StockRecordAdapterListener adapterListener;
     private final Context context;
     private final boolean isVariantsAvailable;
@@ -130,12 +136,21 @@ public class StockRecordListAdapter extends ListAdapter<StockRecord, StockRecord
             holder.soldDateText.setText(stockRecord.getItemSoldDate());
         }
 
+        if (!stockRecord.getItemImageUrl().isEmpty()) {
+            holder.imageLink.setText(R.string.view_image_text);
+        } else {
+            holder.imageLink.setText("");
+        }
+
         holder.invoiceNumberText.setText(stockRecord.getInvoiceNumber());
 
         holder.stockRecordContainer.setOnLongClickListener(view -> {
             adapterListener.getStockRecord(stockRecord);
             return true;
         });
+
+        if (!stockRecord.getItemImageUrl().isEmpty())
+            holder.imageLink.setOnClickListener(v -> openSelectedImagePopup(stockRecord));
     }
 
     public StockRecord getStockRecord (int position) {
@@ -158,10 +173,34 @@ public class StockRecordListAdapter extends ListAdapter<StockRecord, StockRecord
                     return true;
                 }
             } catch (ParseException e) {
-                e.printStackTrace();
+                Log.d(TAG, "verifyDateInput: " + e.getMessage());
             }
         }
         return false;
+    }
+
+    private void openSelectedImagePopup (StockRecord stockRecord){
+        Dialog imagePopup = new Dialog(context);
+        imagePopup.setContentView(R.layout.image_popup);
+
+        int width = context.getResources().getDisplayMetrics().widthPixels / 2;
+        int height = context.getResources().getDisplayMetrics().heightPixels / 2;
+
+        if (imagePopup.getWindow() != null) {
+            imagePopup.getWindow().setLayout(width, height);
+        }
+
+        imagePopup.show();
+
+        ImageView popupImageView = imagePopup.findViewById(R.id.popupImageView);
+        String imageUrl = stockRecord.getItemImageUrl();
+        if (!imageUrl.isEmpty()) {
+            File imageFile = new File(imageUrl);
+            if (imageFile.exists()) {
+                Bitmap bitmap = BitmapFactory.decodeFile(imageFile.getAbsolutePath());
+                popupImageView.setImageBitmap(bitmap);
+            }
+        }
     }
 
     public static class StockRecordListAdapterItemHolder extends RecyclerView.ViewHolder {

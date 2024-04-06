@@ -1,9 +1,14 @@
 package com.example.stock_management_v1.fragment;
 
+import android.app.Activity;
 import android.app.Dialog;
+import android.content.Intent;
+import android.database.Cursor;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
+import android.net.Uri;
 import android.os.Bundle;
+import android.provider.MediaStore;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.Log;
@@ -13,7 +18,10 @@ import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.ListView;
+import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.databinding.DataBindingUtil;
@@ -44,6 +52,7 @@ public class UpdateStockItemFormFragment extends Fragment {
     private StockItem gemStockItem;
     private Dialog dialog;
     private boolean searchableStoneSpinnerAvailability;
+    private ActivityResultLauncher<Intent> updateStockActivityResultLauncher;
 
     public static UpdateStockItemFormFragment newInstance() {
         return new UpdateStockItemFormFragment();
@@ -63,6 +72,7 @@ public class UpdateStockItemFormFragment extends Fragment {
             editStockRecord = getArguments().getParcelable("STOCK.RECORD");
             stockItem = getArguments().getParcelable("STOCK.ITEM");
         }
+        setUpdateStockActivityResultLauncher();
         return fragmentBinding.getRoot();
     }
 
@@ -94,6 +104,53 @@ public class UpdateStockItemFormFragment extends Fragment {
         });
 
         fragmentBinding.itemStoneNameSearch.setOnClickListener( v -> openSearchableStoneDialog());
+        fragmentBinding.itemImageUrlText.setOnClickListener(this::startStockImageSelectionProcess);
+    }
+
+    private void startStockImageSelectionProcess (View view){
+        Intent intent =
+                new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+        updateStockActivityResultLauncher.launch(intent);
+    }
+
+    private void setUpdateStockActivityResultLauncher (){
+        updateStockActivityResultLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == Activity.RESULT_OK) {
+                        Intent data = result.getData();
+                        if (data != null && data.getData() != null) {
+                            Uri selectedImage = data.getData();
+                            saveSelectedStockImagePath(selectedImage);
+                        } else {
+                            Toast.makeText(requireContext(),
+                                    "Canceled", Toast.LENGTH_LONG).show();
+                        }
+                    } else {
+                        Toast.makeText(requireContext(),
+                                "Canceled", Toast.LENGTH_LONG).show();
+                    }
+                }
+        );
+    }
+
+    private void saveSelectedStockImagePath (Uri imageUri){
+        fragmentBinding.itemImageUrlText.setText(requireContext()
+                .getString(R.string.update_stock_content_header_item_image_text));
+        fragmentBinding.itemImageUrlText.setTag(getRealPathFromURI(imageUri));
+    }
+
+    private String getRealPathFromURI(Uri contentURI) {
+        Cursor cursor = requireContext().getContentResolver()
+                .query(contentURI, null, null, null, null);
+        String path = "";
+        if (cursor != null) {
+            cursor.moveToFirst();
+            int idx = cursor.getColumnIndex(MediaStore.Images.ImageColumns.DATA);
+            path = cursor.getString(idx);
+            cursor.close();
+        }
+        return path;
     }
 
     private void saveGemStockRecord (List<StockItem> stockItems){
@@ -136,7 +193,12 @@ public class UpdateStockItemFormFragment extends Fragment {
         fragmentBinding.itemDateEditText.setText(editStockRecord.getDate());
         fragmentBinding.itemSellerNameEditText.setText(editStockRecord.getSeller());
         fragmentBinding.itemWeightEditText.setText(String.valueOf(editStockRecord.getItemWeight()));
-        fragmentBinding.itemImageUrlEditText.setText(editStockRecord.getItemImageUrl());
+        fragmentBinding.itemImageUrlText.setText(
+                editStockRecord.getItemImageUrl().isEmpty() ?
+                        requireContext().getString(R.string.select_image_text) :
+                        requireContext()
+                                .getString(R.string.update_stock_content_header_item_image_text));
+        fragmentBinding.itemImageUrlText.setTag(editStockRecord.getItemImageUrl());
         fragmentBinding.itemCostEditText.setText(String.valueOf(editStockRecord.getItemCost()));
         fragmentBinding.itemSellingPriceEditText
                 .setText(String.valueOf(editStockRecord.getItemSellingPrice()));
@@ -174,7 +236,7 @@ public class UpdateStockItemFormFragment extends Fragment {
                 searchableStoneSpinnerAvailability ?
                         getStringValue(fragmentBinding.itemStoneNameSearch.getText().toString())
                         : getStringValue(fragmentBinding.itemStoneNameEditText.getText().toString()),
-                getStringValue(fragmentBinding.itemImageUrlEditText.getText().toString()),
+                getStringValue((String) fragmentBinding.itemImageUrlText.getTag()),
                 getStringValue(fragmentBinding.itemStockTypeSpinner.getText().toString()),
                 getDoubleFromString(fragmentBinding.itemCostEditText.getText().toString()),
                 getDoubleFromString(fragmentBinding.itemSellingPriceEditText.getText().toString()),
