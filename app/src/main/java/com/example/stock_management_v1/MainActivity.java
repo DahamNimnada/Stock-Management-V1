@@ -4,10 +4,12 @@ import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
-import android.widget.Toast;
+import android.util.Log;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 import androidx.databinding.DataBindingUtil;
 
 import com.example.stock_management_v1.activity.ItemManagerActivity;
@@ -17,7 +19,7 @@ import com.example.stock_management_v1.activity.UpdateStockManagerActivity;
 import com.example.stock_management_v1.databinding.ActivityMainBinding;
 
 public class MainActivity extends AppCompatActivity {
-    final private int REQUEST_CODE_ASK_PERMISSIONS = 123;
+    final private int REQUEST_CODE_ASK_PERMISSIONS = 10;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -36,18 +38,15 @@ public class MainActivity extends AppCompatActivity {
                                            @NonNull String[] permissions,
                                            @NonNull int[] grantResults) {
         if (requestCode == REQUEST_CODE_ASK_PERMISSIONS) {
-            if (grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                // Permission Granted
-                Intent intent = new Intent(this, UpdateStockManagerActivity.class);
-                this.startActivity(intent);
+            if (grantResults.length > 0
+                    && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                Log.i("TAG", "Permissions granted successfully!");
+
             } else {
-                // Permission Denied
-                Toast.makeText(MainActivity.this,
-                                "WRITE_CONTACTS Denied", Toast.LENGTH_SHORT).show();
+                Log.i("TAG", "Permissions were not granted.");
             }
-        } else {
-            super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         }
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
     }
 
     private void startAddNewActivity (){
@@ -56,13 +55,6 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void startUpdateStockActivity (){
-        int hasWritePermission =
-                checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE);
-        if (hasWritePermission != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(new String[] {Manifest.permission.WRITE_EXTERNAL_STORAGE},
-                    REQUEST_CODE_ASK_PERMISSIONS);
-            return;
-        }
         Intent intent = new Intent(this, UpdateStockManagerActivity.class);
         this.startActivity(intent);
     }
@@ -75,5 +67,23 @@ public class MainActivity extends AppCompatActivity {
     private void startViewStockSummaryActivity (){
         Intent intent = new Intent(this, StockSummaryActivity.class);
         this.startActivity(intent);
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        if (ContextCompat.checkSelfPermission(this,
+                Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+            if (ActivityCompat.shouldShowRequestPermissionRationale(this,
+                    Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
+                ActivityCompat.requestPermissions(this,
+                        new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE},
+                        REQUEST_CODE_ASK_PERMISSIONS);
+            }
+        } else {
+            ActivityCompat.requestPermissions(this,
+                    new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE},
+                    REQUEST_CODE_ASK_PERMISSIONS);
+        }
     }
 }
