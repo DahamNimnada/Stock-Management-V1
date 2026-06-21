@@ -3,7 +3,7 @@
     "project_number": "821973250227",
     "firebase_url": "https://android-stock-management-v1-default-rtdb.firebaseio.com",
     "project_id": "android-stock-management-v1",
-    "storage_bucket": "android-stock-management-v1.appspot.com"
+    "storage_bucket": "android-stock-management-v1.firebasestorage.app"
   },
   "client": [
     {

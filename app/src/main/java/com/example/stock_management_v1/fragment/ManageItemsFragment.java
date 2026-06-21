@@ -202,19 +202,32 @@ public class ManageItemsFragment extends Fragment implements StockItemsAdapter.S
 
             @Override
             public void onSwiped(@NonNull RecyclerView.ViewHolder viewHolder, int direction) {
-                StockItem stockItem = adapter.getStockItem(viewHolder.getBindingAdapterPosition());
-                daoViewModel.getProductItemBasedOnCategoryId(stockItem.getId())
-                        .observe(getViewLifecycleOwner(), productItems -> {
-                    if (!productItems.isEmpty()) {
-                        daoViewModel.deleteProductItem(productItems.get(0));
-                    }
-                });
-                daoViewModel.
-                        deleteStockItem(adapter.
-                                getStockItem(viewHolder.getBindingAdapterPosition()));
+                int position = viewHolder.getBindingAdapterPosition();
+                StockItem stockItem = adapter.getStockItem(position);
+
+                new com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext(), R.style.DeleteDialogTheme)
+                        .setTitle("Delete Stock Item")
+                        .setMessage("Are you sure you want to delete this stock item along with all its products and records? This action cannot be undone.")
+                        .setPositiveButton("Delete", (dialog, which) -> {
+                            daoViewModel.getProductItemBasedOnCategoryId(stockItem.getId())
+                                    .observe(getViewLifecycleOwner(), productItems -> {
+                                        if (!productItems.isEmpty()) {
+                                            daoViewModel.deleteProductItem(productItems.get(0));
+                                        }
+                                    });
+                            daoViewModel.deleteStockItem(stockItem);
+                        })
+                        .setNegativeButton("Cancel", (dialog, which) -> {
+                            adapter.notifyItemChanged(position);
+                        })
+                        .setOnCancelListener(dialog -> {
+                            adapter.notifyItemChanged(position);
+                        })
+                        .show();
             }
         }).attachToRecyclerView(fragmentBinding.stockItemsList);
     }
+
 
     private void extractStockItemNames (List<StockItem> stockItems){
         stockItemNamesList = new ArrayList<>();

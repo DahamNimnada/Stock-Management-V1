@@ -19,3 +19,6 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# Keep data/model classes used by Firebase Realtime Database and Room to avoid deserialization issues
+-keep class com.example.stock_management_v1.data.** { *; }

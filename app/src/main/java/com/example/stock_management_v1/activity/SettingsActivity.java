@@ -42,6 +42,14 @@ public class SettingsActivity extends AppCompatActivity {
         activityBinding =
                 DataBindingUtil.setContentView(this, R.layout.activity_settings_view);
         daoViewModel = new ViewModelProvider(this).get(DaoViewModel.class);
+
+        try {
+            // Enable Firebase Database logging to see connection issues in logcat
+            FirebaseDatabase.getInstance().setLogLevel(com.google.firebase.database.Logger.Level.DEBUG);
+        } catch (com.google.firebase.database.DatabaseException e) {
+            Log.d(TAG, "Firebase log level already set or error: " + e.getMessage());
+        }
+
         databaseReference = FirebaseDatabase
                 .getInstance()
                 .getReference()
@@ -61,19 +69,49 @@ public class SettingsActivity extends AppCompatActivity {
                 this.allStockRecordData = stockRecords);
     }
 
+    private boolean isNetworkAvailable() {
+        android.net.ConnectivityManager connectivityManager =
+                (android.net.ConnectivityManager) getSystemService(android.content.Context.CONNECTIVITY_SERVICE);
+        if (connectivityManager != null) {
+            android.net.Network network = connectivityManager.getActiveNetwork();
+            if (network != null) {
+                android.net.NetworkCapabilities capabilities = connectivityManager.getNetworkCapabilities(network);
+                return capabilities != null && (
+                        capabilities.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI) ||
+                        capabilities.hasTransport(android.net.NetworkCapabilities.TRANSPORT_CELLULAR) ||
+                        capabilities.hasTransport(android.net.NetworkCapabilities.TRANSPORT_ETHERNET)
+                );
+            }
+        }
+        return false;
+    }
+
     private void backupData (){
+        if (!isNetworkAvailable()) {
+            Toast.makeText(this, "No internet connection. Please check your network.", Toast.LENGTH_LONG).show();
+            return;
+        }
+        if (allStockItemData == null || allProductItemData == null || allStockRecordData == null) {
+            Toast.makeText(this, "Local database is loading, please try again.", Toast.LENGTH_SHORT).show();
+            getAllDatabaseData();
+            return;
+        }
+
         showProgressBar();
-        Log.d(TAG, getDataBackup().toString());
+        Log.d(TAG, "backupData: Starting data backup...");
+        Log.d(TAG, "backupData: " + getDataBackup().toString());
         databaseReference.setValue(getDataBackup()).addOnSuccessListener(onSuccess -> {
             hideProgressBar();
             Toast.makeText(SettingsActivity.this,
                     "Data backup was successful", Toast.LENGTH_SHORT).show();
         }).addOnFailureListener(e -> {
             hideProgressBar();
-            Log.d(TAG, "failed to backup data : " + e.getMessage());
+            Log.e(TAG, "failed to backup data: " + e.getMessage(), e);
+            Toast.makeText(SettingsActivity.this, "Backup failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
         }).addOnCanceledListener(() -> {
             hideProgressBar();
-            Log.d(TAG, "failed to backup data : ");
+            Log.w(TAG, "failed to backup data: canceled");
+            Toast.makeText(SettingsActivity.this, "Backup canceled", Toast.LENGTH_SHORT).show();
         });
     }
 
@@ -82,27 +120,47 @@ public class SettingsActivity extends AppCompatActivity {
     }
 
     private void restoreData (){
+        if (!isNetworkAvailable()) {
+            Toast.makeText(this, "No internet connection. Please check your network.", Toast.LENGTH_LONG).show();
+            return;
+        }
+        if (allStockItemData == null || allProductItemData == null || allStockRecordData == null) {
+            Toast.makeText(this, "Loading local database, please try again in a moment.", Toast.LENGTH_SHORT).show();
+            getAllDatabaseData();
+            return;
+        }
+
         showProgressBar();
-        databaseReference.addValueEventListener(new ValueEventListener() {
+        Log.d(TAG, "restoreData: Initializing Firebase listener...");
+
+        // Use addListenerForSingleValueEvent to run it once
+        databaseReference.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
+                Log.d(TAG, "onDataChange: Data received from Firebase.");
                 if (snapshot.exists()) {
                     BackupDatabase backupDatabase = snapshot.getValue(BackupDatabase.class);
                     if (backupDatabase != null) {
+                        Log.d(TAG, "onDataChange: backupDatabase parsing succeeded.");
                         updateStockRecord(backupDatabase);
-                        Log.d(TAG, "onDataChange: " + backupDatabase.getAllStockRecordData().size());
+                        Toast.makeText(SettingsActivity.this, "Data restored successfully!", Toast.LENGTH_SHORT).show();
                     } else {
                         hideProgressBar();
-                        Log.d(TAG, "onDataChange: Null Data");
+                        Log.d(TAG, "onDataChange: Null backupDatabase object parsed.");
+                        Toast.makeText(SettingsActivity.this, "Failed to parse restored data.", Toast.LENGTH_SHORT).show();
                     }
                 } else {
                     hideProgressBar();
-                    Log.d(TAG, "onDataChange: Data doesn't exist !!!");
+                    Log.d(TAG, "onDataChange: Data doesn't exist on Firebase !!!");
+                    Toast.makeText(SettingsActivity.this, "No backup data found on Firebase.", Toast.LENGTH_SHORT).show();
                 }
             }
+
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
-                Log.d(TAG, "onCancelled: Failed to retrieve data !!!!");
+                hideProgressBar();
+                Log.e(TAG, "onCancelled: Failed to retrieve data from Firebase: " + error.getMessage() + ", Details: " + error.getDetails());
+                Toast.makeText(SettingsActivity.this, "Firebase error: " + error.getMessage(), Toast.LENGTH_LONG).show();
             }
         });
     }

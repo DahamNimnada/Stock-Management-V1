@@ -199,6 +199,16 @@ public class StockRecordListAdapter extends ListAdapter<StockRecord, StockRecord
             if (imageFile.exists()) {
                 Bitmap bitmap = BitmapFactory.decodeFile(imageFile.getAbsolutePath());
                 popupImageView.setImageBitmap(bitmap);
+            } else {
+                try {
+                    byte[] decodedString = android.util.Base64.decode(imageUrl, android.util.Base64.DEFAULT);
+                    Bitmap bitmap = BitmapFactory.decodeByteArray(decodedString, 0, decodedString.length);
+                    if (bitmap != null) {
+                        popupImageView.setImageBitmap(bitmap);
+                    }
+                } catch (Exception e) {
+                    Log.e(TAG, "Failed to decode image from Base64: " + e.getMessage());
+                }
             }
         }
     }

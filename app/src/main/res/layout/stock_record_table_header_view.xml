@@ -64,10 +64,14 @@
         </LinearLayout>
 
         <LinearLayout
+            android:id="@+id/itemTypeHeaderLayout"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_gravity="center_vertical"
-            android:layout_weight="1">
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?android:attr/selectableItemBackground">
 
             <TextView
                 android:layout_width="match_parent"

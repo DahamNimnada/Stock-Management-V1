@@ -4,6 +4,8 @@ import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
 import android.database.Cursor;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
@@ -137,7 +139,46 @@ public class UpdateStockItemFormFragment extends Fragment {
     private void saveSelectedStockImagePath (Uri imageUri){
         fragmentBinding.itemImageUrlText.setText(requireContext()
                 .getString(R.string.update_stock_content_header_item_image_text));
-        fragmentBinding.itemImageUrlText.setTag(getRealPathFromURI(imageUri));
+        String base64Image = convertUriToBase64(imageUri);
+        fragmentBinding.itemImageUrlText.setTag(base64Image);
+    }
+
+    private String convertUriToBase64(Uri uri) {
+        try {
+            java.io.InputStream inputStream = requireContext().getContentResolver().openInputStream(uri);
+            Bitmap originalBitmap = BitmapFactory.decodeStream(inputStream);
+            if (inputStream != null) {
+                inputStream.close();
+            }
+            if (originalBitmap == null) {
+                return "";
+            }
+
+            // Resize bitmap to a reasonable size (e.g. max width/height of 500px)
+            int maxSize = 500;
+            int width = originalBitmap.getWidth();
+            int height = originalBitmap.getHeight();
+            if (width > maxSize || height > maxSize) {
+                float bitmapRatio = (float) width / (float) height;
+                if (bitmapRatio > 1) {
+                    width = maxSize;
+                    height = (int) (width / bitmapRatio);
+                } else {
+                    height = maxSize;
+                    width = (int) (height * bitmapRatio);
+                }
+                originalBitmap = Bitmap.createScaledBitmap(originalBitmap, width, height, true);
+            }
+
+            java.io.ByteArrayOutputStream outputStream = new java.io.ByteArrayOutputStream();
+            originalBitmap.compress(Bitmap.CompressFormat.JPEG, 75, outputStream);
+            byte[] byteArray = outputStream.toByteArray();
+            return android.util.Base64.encodeToString(byteArray, android.util.Base64.DEFAULT);
+        } catch (Exception e) {
+            Log.e(TAG, "Failed to convert Uri to Base64: " + e.getMessage());
+            Toast.makeText(requireContext(), "Failed to process image.", Toast.LENGTH_SHORT).show();
+            return "";
+        }
     }
 
     private String getRealPathFromURI(Uri contentURI) {

@@ -13,4 +13,19 @@
         <item name="android:statusBarColor" >@color/darker_grey</item>
         <!-- Customize your theme here. -->
     </style>
+
+    <style name="DeleteDialogTheme" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+        <!-- Negative button (Cancel) style -->
+        <item name="buttonBarNegativeButtonStyle">@style/DeleteDialogNegativeButton</item>
+        <!-- Positive button (Delete) style -->
+        <item name="buttonBarPositiveButtonStyle">@style/DeleteDialogPositiveButton</item>
+    </style>
+
+    <style name="DeleteDialogPositiveButton" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/warningRed</item>
+    </style>
+
+    <style name="DeleteDialogNegativeButton" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/darker_grey</item>
+    </style>
 </resources>
